@@ -486,7 +486,7 @@ KAVENEGAR_API_KEY = config('KAVENEGAR_API_KEY', default='')
 SMS_SENDER_NUMBER = config('SMS_SENDER_NUMBER', default='')
 # پیشوند متن پیامک‌های اطلاع‌رسانی
 SMS_SITE_LABEL = config('SMS_SITE_LABEL', default='موسسه آموزش عالی علامه امینی')
-PUBLIC_SITE_URL = config('PUBLIC_SITE_URL', default='https://portal.aab.ac.ir')
+PUBLIC_SITE_URL = config('PUBLIC_SITE_URL', default='https://aab.ac.ir')
 # نسبت اقساط شهریه: قسط۱ (ثبت‌نام) / قسط۲ (میانی) / قسط۳ (کارت امتحان) — جمع باید ۱۰۰ باشد
 TUITION_INSTALLMENT_RATIOS = (
     config('TUITION_INSTALLMENT_R1', default=40, cast=int),

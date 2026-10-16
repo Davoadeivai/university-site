@@ -114,7 +114,7 @@ def notify_application_status(application) -> bool:
 def notify_application_accepted(application) -> bool:
     """پیامک ویژه پذیرش نهایی + راهنمای مراحل بعد."""
     label = _site_label()
-    portal = getattr(settings, 'PUBLIC_SITE_URL', '') or 'https://portal.aab.ac.ir'
+    portal = getattr(settings, 'PUBLIC_SITE_URL', '') or 'https://aab.ac.ir'
     track = f'{portal.rstrip("/")}/پذیرش/پیگیری/?q={application.national_id}'
     msg = (
         f'{label}: تبریک! پذیرفته شدید. '
@@ -133,7 +133,7 @@ def notify_tuition_paid(payment) -> bool:
             stage = payment.get_installment_stage_display()
         except Exception:
             stage = payment.installment_stage
-    portal = getattr(settings, 'PUBLIC_SITE_URL', '') or 'https://portal.aab.ac.ir'
+    portal = getattr(settings, 'PUBLIC_SITE_URL', '') or 'https://aab.ac.ir'
     msg = (
         f'{label}: پرداخت شهریه'
         f'{(" (" + stage + ")") if stage else ""}'
@@ -156,7 +156,7 @@ def notify_installment_due(payment) -> bool:
             stage = payment.get_installment_stage_display()
         except Exception:
             stage = payment.installment_stage
-    portal = getattr(settings, 'PUBLIC_SITE_URL', '') or 'https://portal.aab.ac.ir'
+    portal = getattr(settings, 'PUBLIC_SITE_URL', '') or 'https://aab.ac.ir'
     msg = (
         f'{label}: یادآوری قسط شهریه'
         f'{(" — " + stage) if stage else ""}. '
@@ -169,7 +169,7 @@ def notify_installment_due(payment) -> bool:
 
 def notify_registration_ready(user, semester_name: str = '') -> bool:
     label = _site_label()
-    portal = getattr(settings, 'PUBLIC_SITE_URL', '') or 'https://portal.aab.ac.ir'
+    portal = getattr(settings, 'PUBLIC_SITE_URL', '') or 'https://aab.ac.ir'
     msg = (
         f'{label}: بازه انتخاب واحد'
         f'{(" " + semester_name) if semester_name else ""} فعال است. '
@@ -182,7 +182,7 @@ def notify_enrollment_created(enrollment) -> bool:
     label = _site_label()
     course = getattr(enrollment.course, 'name', 'درس')
     semester = getattr(enrollment.semester, 'name', '')
-    portal = getattr(settings, 'PUBLIC_SITE_URL', '') or 'https://portal.aab.ac.ir'
+    portal = getattr(settings, 'PUBLIC_SITE_URL', '') or 'https://aab.ac.ir'
     msg = f'{label}: انتخاب واحد ثبت شد — {course}'
     if semester:
         msg += f' ({semester})'

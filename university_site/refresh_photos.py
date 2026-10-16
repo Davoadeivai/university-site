@@ -76,9 +76,9 @@ def main() -> int:
     log('پایان: موفق')
     log('=' * 60)
     log('حالا این صفحه‌ها را باز کنید:')
-    log('  https://portal.aab.ac.ir/ریاست/')
-    log('  https://portal.aab.ac.ir/دفترچه-تلفن/')
-    log('  https://portal.aab.ac.ir/اعضای-موسسه/')
+    log('  https://aab.ac.ir/ریاست/')
+    log('  https://aab.ac.ir/دفترچه-تلفن/')
+    log('  https://aab.ac.ir/اعضای-موسسه/')
     return 0
 
 

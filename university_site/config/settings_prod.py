@@ -178,7 +178,7 @@ SMS_ENABLED = config('SMS_ENABLED', default=False, cast=bool)
 KAVENEGAR_API_KEY = config('KAVENEGAR_API_KEY', default='')
 SMS_SENDER_NUMBER = config('SMS_SENDER_NUMBER', default='')
 SMS_SITE_LABEL = config('SMS_SITE_LABEL', default='موسسه آموزش عالی علامه امینی')
-PUBLIC_SITE_URL = config('PUBLIC_SITE_URL', default='https://portal.aab.ac.ir')
+PUBLIC_SITE_URL = config('PUBLIC_SITE_URL', default='https://aab.ac.ir')
 TUITION_INSTALLMENT_RATIOS = (
     config('TUITION_INSTALLMENT_R1', default=40, cast=int),
     config('TUITION_INSTALLMENT_R2', default=30, cast=int),
