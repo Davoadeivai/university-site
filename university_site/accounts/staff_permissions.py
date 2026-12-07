@@ -28,6 +28,8 @@ STAFF_MODEL_PERMS = [
     ('news', 'news'),
     ('news', 'category'),
     ('news', 'gallery'),
+    ('news', 'galleryalbum'),
+    ('news', 'gallerycategory'),
     # اطلاعیه‌های داخلی
     ('accounts', 'announcement'),
     # مشاهده پروفایل دانشجویان (برای خروجی لیست)

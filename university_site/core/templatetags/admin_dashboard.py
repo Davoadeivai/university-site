@@ -55,7 +55,9 @@ MODEL_HELP = {
     'publication': 'مقالات و آثار اساتید',
     'category': 'دسته‌بندی اخبار',
     'news': 'اخبار و اطلاعیه‌های عمومی سایت',
-    'gallery': 'گالری تصاویر',
+    'gallery': 'تک‌تک تصاویر گالری',
+    'galleryalbum': 'آلبوم‌ها و مراسم‌های گالری',
+    'gallerycategory': 'دسته‌های گالری',
     'book': 'کتاب‌های کتابخانه',
     'article': 'مقالات کتابخانه / بانک علمی',
     'librarymembership': 'عضویت کتابخانه',
@@ -107,6 +109,7 @@ SECTION_MAP = {
     ),
     'محتوای سایت': (
         'slider', 'quicklink', 'event', 'faq', 'news', 'category', 'gallery',
+        'galleryalbum', 'gallerycategory',
         'pageview',
     ),
     'پذیرش و دانشجو': (
@@ -239,7 +242,7 @@ QUICK_KEYS = (
     'application',
     'contactmessage',
     'news',
-    'gallery',
+    'galleryalbum',
     'announcement',
     'bankaccount',
     'graduatestudiesinfo',

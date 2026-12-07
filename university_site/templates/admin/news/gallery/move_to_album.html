@@ -1,0 +1,26 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% block content %}
+<div class="card card-outline card-primary" style="max-width:860px">
+  <div class="card-body">
+    <p class="mb-3">{{ photos|length }} عکس انتخاب شده است. آلبوم مقصد را برگزینید:</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px">
+      {% for p in photos %}
+        {% if p.image %}<img src="{{ p.image.url }}" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:8px">{% endif %}
+      {% endfor %}
+    </div>
+    <form method="post">
+      {% csrf_token %}
+      {% for p in photos %}<input type="hidden" name="{{ action_checkbox_name }}" value="{{ p.pk }}">{% endfor %}
+      <input type="hidden" name="action" value="move_to_album">
+      <input type="hidden" name="apply" value="1">
+      <div class="form-group mb-3">
+        <label for="{{ form.album.id_for_label }}" class="form-label">{{ form.album.label }}</label>
+        {{ form.album }}
+      </div>
+      <button type="submit" class="btn btn-primary">انتقال عکس‌ها</button>
+      <a href="" class="btn btn-outline-secondary" onclick="history.back();return false;">انصراف</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

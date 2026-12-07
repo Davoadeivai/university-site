@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load static assets custom_filters %}
+
+{% block meta_description %}{% if album.description %}{{ album.description|truncatewords:30 }}{% else %}عکس‌های {{ album.title }}{% endif %}{% endblock %}
+{% block og_title %}{{ album.title }}{% endblock %}
+{% block og_description %}{{ photos|length|persian_digits }} عکس از {{ album.title }}{% if album.event_date %} — {{ album.event_date|jalali_date }}{% endif %}{% endblock %}
+{% block og_image %}{% if cover %}{{ request.scheme }}://{{ request.get_host }}{{ cover.image.url }}{% else %}{{ block.super }}{% endif %}{% endblock %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static_v 'css/gallery.css' %}">{% endblock %}
+
+{% block content %}
+<header class="gx-hero">
+    {% if cover %}<div class="gx-hero-bg" style="background-image:url('{{ cover.image.url }}')"></div>{% endif %}
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'core:home' %}">صفحه اصلی</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'core:gallery' %}">گالری</a></li>
+                {% if album.category %}<li class="breadcrumb-item"><a href="{% url 'core:gallery' %}?cat={{ album.category.slug|urlencode }}">{{ album.category.name }}</a></li>{% endif %}
+                <li class="breadcrumb-item active" aria-current="page">{{ album.title }}</li>
+            </ol>
+        </nav>
+        <h1>{{ album.title }}</h1>
+        <div class="gx-meta">
+            {% if album.event_date %}<span><i class="far fa-calendar" aria-hidden="true"></i>{{ album.event_date|jalali_date }}</span>{% endif %}
+            {% if album.location %}<span><i class="fas fa-map-marker-alt" aria-hidden="true"></i>{{ album.location }}</span>{% endif %}
+            <span><i class="far fa-images" aria-hidden="true"></i>{{ photos|length|persian_digits }} عکس</span>
+            <span><i class="far fa-eye" aria-hidden="true"></i>{{ album.views_count|persian_digits }} بازدید</span>
+        </div>
+        {% if album.description %}<div class="gx-hero-desc">{{ album.description }}</div>{% endif %}
+        <div class="gx-actions">
+            {% if photos %}
+            <button type="button" class="gx-btn gx-btn--gold" data-gallery-play="#album-photos">
+                <i class="fas fa-play" aria-hidden="true"></i> نمایش خودکار
+            </button>
+            {% endif %}
+            <button type="button" class="gx-btn" data-share-album>
+                <i class="fas fa-share-alt" aria-hidden="true"></i> <span>اشتراک‌گذاری آلبوم</span>
+            </button>
+            {% if album.news and album.news.is_published %}
+            <a class="gx-btn" href="{{ album.news.get_absolute_url }}">
+                <i class="far fa-newspaper" aria-hidden="true"></i> خبر این مراسم
+            </a>
+            {% endif %}
+            {% if user.is_staff %}
+            <a class="gx-btn" href="{% url 'admin:news_galleryalbum_change' album.pk %}">
+                <i class="fas fa-pen" aria-hidden="true"></i> ویرایش و افزودن عکس
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container">
+        {% if photos %}
+        <div class="gx-masonry" id="album-photos" data-gallery>
+            {% for p in photos %}
+            <button type="button" class="gx-photo" data-src="{{ p.image.url }}" data-caption="{{ p.title|default:album.title }}" data-credit="{{ p.photographer }}" aria-label="نمایش بزرگ عکس {{ forloop.counter|persian_digits }}">
+                <img src="{{ p.image.url }}" alt="{{ p.title|default:album.title }}" loading="{% if forloop.counter <= 8 %}eager{% else %}lazy{% endif %}" decoding="async">
+                {% if p.title %}<figcaption>{{ p.title }}</figcaption>{% endif %}
+            </button>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="gx-empty">
+            <i class="far fa-images" aria-hidden="true"></i>
+            عکس‌های این مراسم به‌زودی اضافه می‌شوند.
+        </div>
+        {% endif %}
+
+        {% if newer or older %}
+        <nav class="gx-pager" aria-label="مراسم‌های دیگر">
+            {% if newer %}<a href="{{ newer.get_absolute_url }}"><small><i class="fas fa-arrow-right" aria-hidden="true"></i> مراسم جدیدتر</small>{{ newer.title }}</a>{% endif %}
+            {% if older %}<a class="is-older" href="{{ older.get_absolute_url }}"><small>مراسم قدیمی‌تر <i class="fas fa-arrow-left" aria-hidden="true"></i></small>{{ older.title }}</a>{% endif %}
+        </nav>
+        {% endif %}
+
+        {% if related %}
+        <h2 class="gx-section-title"><i class="far fa-folder-open" aria-hidden="true"></i> {% if album.category %}مراسم‌های دیگر در «{{ album.category.name }}»{% else %}مراسم‌های دیگر{% endif %}</h2>
+        <div class="gx-grid">
+            {% for a in related %}
+            <a class="gx-album" href="{{ a.get_absolute_url }}">
+                <div class="gx-stack">
+                    <div class="gx-stack-img">{% if a.cover_img %}<img src="{{ a.cover_img.image.url }}" alt="" loading="lazy" decoding="async">{% endif %}</div>
+                    <span class="gx-count"><i class="far fa-images" aria-hidden="true"></i> {{ a.photo_count|persian_digits }}</span>
+                </div>
+                <div class="gx-album-body">
+                    <h3 class="gx-album-title">{{ a.title }}</h3>
+                    {% if a.event_date %}<div class="gx-meta"><span><i class="far fa-calendar" aria-hidden="true"></i>{{ a.event_date|jalali_date }}</span></div>{% endif %}
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}<script src="{% static_v 'js/gallery_lightbox.js' %}" defer></script>{% endblock %}

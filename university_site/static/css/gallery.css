@@ -1,0 +1,254 @@
+/* ═══ گالری تصاویر — آلبوم‌ها، مراسم‌ها و نمایشگر تمام‌صفحه ═══ */
+
+/* ── نوار آمار ── */
+.gx-stats {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 40px;
+    margin-top: 14px; color: rgba(255,255,255,.88); font-size: 14px;
+}
+.gx-stats b { font-size: 20px; font-weight: 800; color: #fff; margin-inline-end: 4px; }
+
+/* ── فیلترها ── */
+.gx-toolbar {
+    display: flex; flex-direction: column; gap: 14px;
+    margin-bottom: 32px;
+}
+.gx-search {
+    position: relative; max-width: 460px; width: 100%; margin: 0 auto;
+}
+.gx-search input {
+    width: 100%; border: 1px solid var(--border); border-radius: 999px;
+    padding: 11px 46px 11px 18px; background: var(--bg-white);
+    font-family: inherit; font-size: 15px; transition: var(--transition);
+}
+.gx-search input:focus { outline: none; border-color: var(--secondary); box-shadow: var(--focus-ring); }
+.gx-search i { position: absolute; top: 50%; right: 18px; transform: translateY(-50%); color: var(--text-muted); }
+.gx-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.gx-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 16px; border-radius: 999px; font-size: 14px;
+    border: 1px solid var(--border); background: var(--bg-white); color: var(--text-dark);
+    text-decoration: none; transition: var(--transition);
+}
+.gx-chip:hover { border-color: var(--secondary); color: var(--primary); }
+.gx-chip.is-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.gx-chip--year.is-active { background: var(--gold-ink); border-color: var(--gold-ink); }
+.gx-chip:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+/* ── آلبوم ویژه ── */
+.gx-featured {
+    position: relative; display: block; border-radius: var(--radius); overflow: hidden;
+    min-height: 380px; margin-bottom: 40px; color: #fff; text-decoration: none;
+    box-shadow: var(--shadow-lg); background: var(--primary-deep);
+}
+.gx-featured img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    transition: transform 1.2s var(--easing-standard);
+}
+.gx-featured:hover img { transform: scale(1.04); }
+.gx-featured::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(0deg, rgba(36,10,16,.9) 0%, rgba(36,10,16,.35) 55%, rgba(36,10,16,0) 100%);
+}
+.gx-featured-body { position: absolute; inset: auto 0 0 0; padding: 32px; z-index: 1; }
+.gx-featured-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--gradient-gold); color: #fff; font-size: 13px; font-weight: 700;
+    padding: 5px 14px; border-radius: 999px; margin-bottom: 12px;
+}
+.gx-featured h2 { font-size: clamp(22px, 3.2vw, 34px); font-weight: 900; margin: 0 0 8px; color: #fff; }
+.gx-featured p { max-width: 640px; margin: 0 0 12px; color: rgba(255,255,255,.85); }
+.gx-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; }
+.gx-meta i { color: var(--gold-light); margin-inline-end: 4px; }
+
+/* ── کارت آلبوم: پشتهٔ عکس ── */
+.gx-grid {
+    display: grid; gap: 28px 22px;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+.gx-album { display: block; color: inherit; text-decoration: none; }
+.gx-album:focus-visible { outline: none; }
+.gx-album:focus-visible .gx-stack { box-shadow: var(--focus-ring); }
+.gx-stack {
+    position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius);
+    margin: 10px 8px 0;
+}
+/* دو برگهٔ پشتی، تا کارت شبیه دسته‌ای عکس باشد */
+.gx-stack::before, .gx-stack::after {
+    content: ''; position: absolute; inset: 0; border-radius: var(--radius);
+    background: var(--bg-white); border: 1px solid var(--border);
+    transition: transform var(--duration-base) var(--easing-standard);
+}
+.gx-stack::before { transform: rotate(-3.5deg) translateY(-4px); }
+.gx-stack::after  { transform: rotate(2.5deg) translateY(-2px); }
+.gx-album:hover .gx-stack::before { transform: rotate(-6deg) translate(-6px, -8px); }
+.gx-album:hover .gx-stack::after  { transform: rotate(5deg) translate(6px, -6px); }
+.gx-stack-img {
+    position: absolute; inset: 0; z-index: 1; border-radius: var(--radius); overflow: hidden;
+    background: var(--border); box-shadow: var(--shadow);
+}
+.gx-stack-img img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform var(--duration-base) var(--easing-standard);
+}
+.gx-album:hover .gx-stack-img img { transform: scale(1.05); }
+.gx-count {
+    position: absolute; z-index: 2; bottom: 10px; left: 10px;
+    background: rgba(20,8,12,.72); color: #fff; border-radius: 999px;
+    font-size: 12px; padding: 4px 10px; backdrop-filter: blur(4px);
+}
+.gx-cat {
+    position: absolute; z-index: 2; top: 10px; right: 10px;
+    background: var(--bg-white); color: var(--primary); border-radius: 999px;
+    font-size: 12px; font-weight: 700; padding: 4px 10px;
+}
+.gx-album-body { padding: 14px 8px 0; }
+.gx-album-title { font-size: 17px; font-weight: 800; margin: 0 0 6px; line-height: 1.6; color: var(--text-dark); }
+.gx-album:hover .gx-album-title { color: var(--primary); }
+.gx-album .gx-meta { color: var(--text-muted); }
+.gx-album .gx-meta i { color: var(--secondary); }
+
+/* ── شبکهٔ عکس‌ها (آجری) ── */
+.gx-masonry { columns: 4 240px; column-gap: 12px; }
+.gx-photo {
+    break-inside: avoid; margin: 0 0 12px; position: relative; display: block; width: 100%;
+    border: 0; padding: 0; background: var(--border); border-radius: var(--radius-sm);
+    overflow: hidden; cursor: zoom-in;
+}
+.gx-photo img { width: 100%; height: auto; display: block; transition: transform var(--duration-base) var(--easing-standard); }
+.gx-photo:hover img { transform: scale(1.04); }
+.gx-photo:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.gx-photo figcaption {
+    position: absolute; inset: auto 0 0 0; padding: 22px 12px 10px; text-align: right;
+    background: linear-gradient(0deg, rgba(0,0,0,.65), transparent);
+    color: #fff; font-size: 13px; opacity: 0; transition: var(--transition);
+}
+.gx-photo:hover figcaption, .gx-photo:focus-visible figcaption { opacity: 1; }
+
+.gx-section-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 20px; font-weight: 800; margin: 56px 0 20px;
+}
+.gx-section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+.gx-empty { text-align: center; padding: 60px 16px; color: var(--text-muted); }
+.gx-empty i { font-size: 44px; opacity: .3; display: block; margin-bottom: 14px; }
+
+/* ── سربرگ صفحهٔ آلبوم ── */
+.gx-hero {
+    position: relative; overflow: hidden; color: #fff;
+    background: var(--primary-deep); padding: 56px 0 44px;
+}
+.gx-hero-bg {
+    position: absolute; inset: -30px; background-size: cover; background-position: center;
+    filter: blur(22px) saturate(1.1); opacity: .45; transform: scale(1.05);
+}
+.gx-hero::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(36,10,16,.55), rgba(36,10,16,.85));
+}
+.gx-hero .container { position: relative; z-index: 1; }
+.gx-hero .breadcrumb a, .gx-hero .breadcrumb-item.active, .gx-hero .breadcrumb-item + .breadcrumb-item::before { color: rgba(255,255,255,.8); }
+.gx-hero h1 { font-size: clamp(24px, 3.6vw, 38px); font-weight: 900; margin: 8px 0 14px; color: #fff; }
+.gx-hero .gx-meta { font-size: 14px; color: rgba(255,255,255,.9); }
+.gx-hero-desc { max-width: 760px; margin-top: 16px; color: rgba(255,255,255,.85); line-height: 2; white-space: pre-line; }
+.gx-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.gx-btn {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+    padding: 0 18px; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 700;
+    border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08); color: #fff;
+    cursor: pointer; text-decoration: none; transition: var(--transition);
+}
+.gx-btn:hover { background: rgba(255,255,255,.18); color: #fff; }
+.gx-btn--gold { background: var(--gradient-gold); border-color: transparent; }
+.gx-btn--gold:hover { filter: brightness(1.08); background: var(--gradient-gold); }
+.gx-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+.gx-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 48px; }
+.gx-pager a {
+    display: flex; flex-direction: column; gap: 4px; padding: 16px 20px;
+    border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-white);
+    color: var(--text-dark); text-decoration: none; transition: var(--transition);
+}
+.gx-pager a:hover { border-color: var(--secondary); }
+.gx-pager small { color: var(--text-muted); }
+.gx-pager .is-older { text-align: left; grid-column: 2; }
+
+/* ═══ نمایشگر تمام‌صفحه ═══ */
+.lbx {
+    position: fixed; inset: 0; z-index: 2000; display: none;
+    background: rgba(12,6,8,.96); color: #fff; user-select: none;
+    flex-direction: column;
+}
+.lbx.is-open { display: flex; animation: lbx-in .2s ease-out; }
+@keyframes lbx-in { from { opacity: 0; } to { opacity: 1; } }
+.lbx-top {
+    display: flex; align-items: center; gap: 6px; padding: 10px 14px; flex: none;
+}
+.lbx-counter { font-size: 14px; opacity: .85; margin-inline-end: auto; font-variant-numeric: tabular-nums; }
+.lbx-tool {
+    width: 44px; height: 44px; border: 0; border-radius: 50%;
+    background: transparent; color: #fff; font-size: 18px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
+}
+.lbx-tool:hover { background: rgba(255,255,255,.12); color: #fff; }
+.lbx-tool:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--gold-light); }
+.lbx-tool.is-on { color: var(--gold-light); }
+.lbx-stage { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; touch-action: pan-y; }
+.lbx-img {
+    max-width: calc(100% - 120px); max-height: 100%; object-fit: contain;
+    border-radius: 4px; box-shadow: 0 10px 60px rgba(0,0,0,.6);
+    transition: opacity .25s ease;
+}
+.lbx-img.is-loading { opacity: .25; }
+.lbx-nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 52px; height: 52px; border-radius: 50%; border: 0;
+    background: rgba(255,255,255,.1); color: #fff; font-size: 20px; cursor: pointer;
+}
+.lbx-nav:hover { background: rgba(255,255,255,.22); }
+.lbx-nav:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--gold-light); }
+.lbx-prev { right: 14px; }
+.lbx-next { left: 14px; }
+.lbx-caption { text-align: center; padding: 10px 16px 4px; font-size: 14px; min-height: 30px; flex: none; }
+.lbx-caption small { display: block; opacity: .6; font-size: 12px; margin-top: 2px; }
+.lbx-progress { height: 2px; background: rgba(255,255,255,.12); flex: none; }
+.lbx-progress span { display: block; height: 100%; width: 0; background: var(--gold-light); }
+.lbx.is-playing .lbx-progress span { animation: lbx-progress var(--lbx-delay, 4s) linear forwards; }
+@keyframes lbx-progress { to { width: 100%; } }
+.lbx-thumbs {
+    display: flex; gap: 6px; overflow-x: auto; padding: 10px 14px 14px; flex: none;
+    scrollbar-width: thin; scroll-behavior: smooth;
+}
+.lbx-thumbs button {
+    flex: none; width: 64px; height: 48px; padding: 0; border: 2px solid transparent;
+    border-radius: 6px; overflow: hidden; background: #222; cursor: pointer; opacity: .55;
+}
+.lbx-thumbs button.is-current { border-color: var(--gold-light); opacity: 1; }
+.lbx-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lbx-toast {
+    position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: rgba(255,255,255,.95); color: #111; padding: 8px 18px; border-radius: 999px;
+    font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+.lbx-toast.is-shown { opacity: 1; }
+body.lbx-lock { overflow: hidden; }
+
+@media (max-width: 767.98px) {
+    .gx-featured { min-height: 300px; }
+    .gx-featured-body { padding: 20px; }
+    .gx-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+    .gx-masonry { columns: 2 140px; column-gap: 8px; }
+    .gx-photo { margin-bottom: 8px; }
+    .lbx-img { max-width: 100%; border-radius: 0; }
+    .lbx-nav { display: none; }
+    .lbx-thumbs button { width: 52px; height: 40px; }
+    .gx-pager { grid-template-columns: 1fr; }
+    .gx-pager .is-older { grid-column: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gx-featured img, .gx-stack::before, .gx-stack::after, .gx-stack-img img,
+    .gx-photo img, .lbx-img { transition: none; }
+    .gx-album:hover .gx-stack-img img, .gx-photo:hover img, .gx-featured:hover img { transform: none; }
+    .lbx.is-open { animation: none; }
+}

@@ -4,7 +4,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.urls import reverse
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
-from django.db.models import Count, Prefetch
+from django.db.models import Count, F, Prefetch
 from django.utils import timezone
 from django.db.models import Q
 
@@ -22,7 +22,7 @@ from core.models import (
 )
 from core.academic_timeline import build_timeline
 from core.iran import normalize_digits
-from news.models import News, Category, Gallery
+from news.models import News, Category, Gallery, GalleryAlbum, GalleryCategory
 from academics.models import (AcademicCalendar, AcademicGroup,
                               Department, Major)
 from faculty.models import Professor
@@ -582,13 +582,125 @@ def graduate_regulations(request):
     return redirect(f"{reverse('core:documents')}?{params.urlencode()}")
 
 
+def _public_albums():
+    """آلبوم‌های فعالی که دست‌کم یک عکس فعال دارند، با تعداد عکس."""
+    photo_filter = Q(photos__is_active=True, photos__media_type='image') & ~Q(photos__image='')
+    return (GalleryAlbum.objects.filter(is_active=True)
+            .annotate(photo_count=Count('photos', filter=photo_filter))
+            .filter(photo_count__gt=0)
+            .select_related('category', 'cover'))
+
+
+def _attach_covers(albums):
+    """جلد هر آلبوم را با یک کوئری برای همه پیدا می‌کند (نه یکی‌یکی)."""
+    albums = list(albums)
+    missing = [a.pk for a in albums
+               if not (a.cover_id and a.cover and a.cover.image and a.cover.is_active)]
+    firsts = {}
+    if missing:
+        for photo in (Gallery.objects.filter(album_id__in=missing, is_active=True,
+                                             media_type='image')
+                      .exclude(image='').order_by('album_id', 'order', 'created_at')):
+            firsts.setdefault(photo.album_id, photo)
+    for a in albums:
+        a.cover_img = a.cover if a.pk not in missing else firsts.get(a.pk)
+        a.jalali_year = ''
+        if a.event_date:
+            from core.jalali import to_jdatetime
+            jd = to_jdatetime(a.event_date)
+            a.jalali_year = str(jd.year) if jd else ''
+    return albums
+
+
 def gallery_view(request):
-    images = Gallery.objects.filter(is_active=True, media_type='image')
+    """گالری: آلبوم‌های مراسم، با فیلتر دسته، سال و جست‌وجو."""
+    albums_qs = _public_albums()
+    categories = (GalleryCategory.objects
+                  .filter(albums__in=albums_qs.values('pk')).distinct())
+
+    cat = request.GET.get('cat', '').strip()
+    q = request.GET.get('q', '').strip()
+    year = request.GET.get('year', '').strip()
+
+    filtered = albums_qs
+    if cat:
+        filtered = filtered.filter(category__slug=cat)
+    if q:
+        filtered = filtered.filter(Q(title__icontains=q) | Q(description__icontains=q)
+                                   | Q(location__icontains=q))
+    albums = _attach_covers(filtered)
+    years = sorted({a.jalali_year for a in _attach_covers(albums_qs) if a.jalali_year},
+                   reverse=True)
+    if year:
+        albums = [a for a in albums if a.jalali_year == year]
+
+    featured = None
+    if not (cat or q or year):
+        featured = next((a for a in albums if a.is_featured), None)
+        if featured:
+            albums = [a for a in albums if a.pk != featured.pk]
+
+    loose = (Gallery.objects.filter(album__isnull=True, is_active=True, media_type='image')
+             .exclude(image=''))
+    if q:
+        loose = loose.filter(Q(title__icontains=q) | Q(description__icontains=q))
+    show_loose = not (cat or year)
+
+    total_photos = Gallery.objects.filter(is_active=True, media_type='image').exclude(image='')
     context = {
-        'images': images,
+        'featured': featured,
+        'albums': albums,
+        'categories': categories,
+        'years': years,
+        'active_cat': cat,
+        'active_year': year,
+        'q': q,
+        'loose_images': loose if show_loose else [],
+        'stats': {
+            'albums': albums_qs.count(),
+            'photos': total_photos.count(),
+            'categories': categories.count(),
+        },
         'page_title': 'گالری تصاویر',
     }
     return render(request, 'core/gallery.html', context)
+
+
+def gallery_album(request, slug):
+    """یک مراسم: همهٔ عکس‌هایش با نمایشگر تمام‌صفحه."""
+    album = get_object_or_404(
+        GalleryAlbum.objects.select_related('category', 'news', 'cover'),
+        slug=slug, is_active=True)
+    GalleryAlbum.objects.filter(pk=album.pk).update(views_count=F('views_count') + 1)
+    album.views_count += 1
+
+    photos = list(album.public_photos().order_by('order', 'created_at'))
+    cover = album.cover_photo
+
+    public = _public_albums()
+    ordered = list(public.order_by('-event_date', '-created_at').values_list('pk', flat=True))
+    newer = older = None
+    if album.pk in ordered:
+        i = ordered.index(album.pk)
+        ids = {'newer': ordered[i - 1] if i > 0 else None,
+               'older': ordered[i + 1] if i + 1 < len(ordered) else None}
+        lookup = {a.pk: a for a in GalleryAlbum.objects.filter(pk__in=[v for v in ids.values() if v])}
+        newer, older = lookup.get(ids['newer']), lookup.get(ids['older'])
+
+    related = public.exclude(pk=album.pk)
+    if album.category_id:
+        related = related.filter(category_id=album.category_id)
+    related = _attach_covers(related.order_by('-event_date', '-created_at')[:4])
+
+    return render(request, 'core/gallery_album.html', {
+        'album': album,
+        'photos': photos,
+        'cover': cover,
+        'newer': newer,
+        'older': older,
+        'related': related,
+        'page_title': album.title,
+    })
 
 
 # ─── حوزه ریاست ───────────────────────────────────────────────

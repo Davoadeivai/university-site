@@ -737,8 +737,12 @@ def public_live_search(request):
         pass
 
     try:
-        from news.models import Gallery
+        from news.models import Gallery, GalleryAlbum
         from contact.models import Alumni
+        collect(
+            GalleryAlbum, ['title', 'location'], lambda a: a.get_absolute_url(),
+            'gallery', 'pages', 'آلبوم گالری', limit=4, label=lambda a: a.title,
+        )
         collect(
             Gallery, ['title'], lambda g: reverse('core:gallery'),
             'gallery', 'pages', 'تصویر گالری', limit=3, label=lambda g: g.title,

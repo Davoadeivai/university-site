@@ -291,6 +291,8 @@ JAZZMIN_SETTINGS = {
         'news.Category': 'fas fa-tags',
         'news.News': 'fas fa-newspaper',
         'news.Gallery': 'fas fa-image',
+        'news.GalleryAlbum': 'fas fa-photo-video',
+        'news.GalleryCategory': 'fas fa-folder-open',
 
         'library': 'fas fa-book-reader',
         'library.Book': 'fas fa-book',

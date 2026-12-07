@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import path, re_path
 from django.views.generic import RedirectView
 from . import views
 from . import student_path as student_path_views
@@ -33,6 +33,8 @@ urlpatterns = [
     path('سوالات-متداول/', views.faq_view, name='faq'),
     path('خدمات-الکترونیکی/', views.eservices, name='eservices'),
     path('گالری/', views.gallery_view, name='gallery'),
+    re_path(r'^گالری/(?P<slug>[-a-zA-Z0-9_؀-ۿ‌]+)/$',
+            views.gallery_album, name='gallery_album'),
     path('شناسه-واریز/', views.payment_id, name='payment_id'),
     path('آیین-نامه-ها-و-فرم-ها/', views.documents, name='documents'),
     path('آیین-نامه-ها-و-فرم-ها/<int:pk>/', views.document_detail, name='document_detail'),

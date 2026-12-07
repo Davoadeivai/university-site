@@ -1,62 +1,130 @@
 {% extends 'base.html' %}
+{% load static assets custom_filters %}
+
+{% block meta_description %}گالری تصاویر مراسم‌ها و رویدادهای موسسه — {{ stats.albums|persian_digits }} آلبوم و {{ stats.photos|persian_digits }} عکس{% endblock %}
+{% block og_image %}{% if featured.cover_img %}{{ request.scheme }}://{{ request.get_host }}{{ featured.cover_img.image.url }}{% else %}{{ block.super }}{% endif %}{% endblock %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static_v 'css/gallery.css' %}">{% endblock %}
+
 {% block content %}
 <div class="page-header">
     <div class="container">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="{% url 'core:home' %}">صفحه اصلی</a></li>
-                <li class="breadcrumb-item active">گالری تصاویر</li>
+                <li class="breadcrumb-item active" aria-current="page">گالری تصاویر</li>
             </ol>
         </nav>
         <h1 class="page-header-title">گالری تصاویر</h1>
+        {% if stats.photos %}
+        <div class="gx-stats">
+            {% if stats.albums %}<span><b>{{ stats.albums|persian_digits }}</b>مراسم و رویداد</span>{% endif %}
+            <span><b>{{ stats.photos|persian_digits }}</b>عکس</span>
+            {% if stats.categories %}<span><b>{{ stats.categories|persian_digits }}</b>دسته</span>{% endif %}
+        </div>
+        {% endif %}
     </div>
 </div>
 
 <section class="section">
     <div class="container">
-        {% if images %}
-        <div id="galleryCarousel" class="carousel slide mb-5" data-bs-ride="carousel" data-aos="fade-up">
-            <div class="carousel-inner rounded-3 overflow-hidden shadow">
-                {% for img in images %}
-                <div class="carousel-item {% if forloop.first %}active{% endif %}">
-                    <img loading="lazy" decoding="async" src="{{ img.image.url }}" class="d-block w-100" alt="{{ img.title }}"
-                         style="max-height:520px;object-fit:cover;">
-                    {% if img.title or img.description %}
-                    <div class="carousel-caption d-none d-md-block" style="background:rgba(0,0,0,.35);border-radius:8px;padding:8px 14px;">
-                        {% if img.title %}<h5 class="mb-1">{{ img.title }}</h5>{% endif %}
-                        {% if img.description %}<p class="mb-0" style="font-size:13px;">{{ img.description|truncatewords:20 }}</p>{% endif %}
-                    </div>
-                    {% endif %}
-                </div>
+        {% if stats.albums %}
+        <div class="gx-toolbar">
+            <form class="gx-search" method="get" role="search">
+                <label for="gx-q" class="visually-hidden">جست‌وجو در مراسم‌ها</label>
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input id="gx-q" type="search" name="q" value="{{ q }}" placeholder="نام مراسم، مکان یا موضوع…">
+                {% if active_cat %}<input type="hidden" name="cat" value="{{ active_cat }}">{% endif %}
+                {% if active_year %}<input type="hidden" name="year" value="{{ active_year }}">{% endif %}
+            </form>
+
+            {% if categories|length > 0 %}
+            <nav class="gx-chips" aria-label="دسته‌ها">
+                <a class="gx-chip{% if not active_cat %} is-active{% endif %}" href="?{% if active_year %}year={{ active_year }}{% endif %}{% if q %}&q={{ q|urlencode }}{% endif %}">
+                    <i class="fas fa-th-large" aria-hidden="true"></i> همه
+                </a>
+                {% for c in categories %}
+                <a class="gx-chip{% if active_cat == c.slug %} is-active{% endif %}" href="?cat={{ c.slug|urlencode }}{% if active_year %}&year={{ active_year }}{% endif %}{% if q %}&q={{ q|urlencode }}{% endif %}">
+                    <i class="{{ c.icon }}" aria-hidden="true"></i> {{ c.name }}
+                </a>
                 {% endfor %}
-            </div>
-            {% if images|length > 1 %}
-            <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">قبلی</span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#galleryCarousel" data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">بعدی</span>
-            </button>
+            </nav>
+            {% endif %}
+
+            {% if years|length > 1 %}
+            <nav class="gx-chips" aria-label="سال برگزاری">
+                <a class="gx-chip gx-chip--year{% if not active_year %} is-active{% endif %}" href="?{% if active_cat %}cat={{ active_cat|urlencode }}{% endif %}{% if q %}&q={{ q|urlencode }}{% endif %}">همهٔ سال‌ها</a>
+                {% for y in years %}
+                <a class="gx-chip gx-chip--year{% if active_year == y %} is-active{% endif %}" href="?year={{ y }}{% if active_cat %}&cat={{ active_cat|urlencode }}{% endif %}{% if q %}&q={{ q|urlencode }}{% endif %}">{{ y|persian_digits }}</a>
+                {% endfor %}
+            </nav>
             {% endif %}
         </div>
+        {% endif %}
 
-        <div class="row g-2">
-            {% for img in images %}
-            <div class="col-6 col-md-4 col-lg-3" data-aos="zoom-in" data-aos-delay="{{ forloop.counter0|add:'20' }}">
-                <div class="gallery-item">
-                    <img src="{{ img.image.url }}" alt="{{ img.title }}" loading="lazy">
+        {% if featured %}
+        <a class="gx-featured" href="{{ featured.get_absolute_url }}" data-aos="fade-up">
+            {% if featured.cover_img %}<img src="{{ featured.cover_img.image.url }}" alt="" fetchpriority="high">{% endif %}
+            <div class="gx-featured-body">
+                <span class="gx-featured-badge"><i class="fas fa-star" aria-hidden="true"></i> آلبوم ویژه</span>
+                <h2>{{ featured.title }}</h2>
+                {% if featured.description %}<p>{{ featured.description|truncatewords:28 }}</p>{% endif %}
+                <div class="gx-meta">
+                    {% if featured.event_date %}<span><i class="far fa-calendar" aria-hidden="true"></i>{{ featured.event_date|jalali_date }}</span>{% endif %}
+                    {% if featured.location %}<span><i class="fas fa-map-marker-alt" aria-hidden="true"></i>{{ featured.location }}</span>{% endif %}
+                    <span><i class="far fa-images" aria-hidden="true"></i>{{ featured.photo_count|persian_digits }} عکس</span>
                 </div>
             </div>
+        </a>
+        {% endif %}
+
+        {% if albums %}
+        <div class="gx-grid">
+            {% for a in albums %}
+            <a class="gx-album" href="{{ a.get_absolute_url }}" data-aos="fade-up" data-aos-delay="{% cycle '0' '80' '160' %}">
+                <div class="gx-stack">
+                    <div class="gx-stack-img">
+                        {% if a.cover_img %}<img src="{{ a.cover_img.image.url }}" alt="" loading="lazy" decoding="async">{% endif %}
+                    </div>
+                    {% if a.category %}<span class="gx-cat">{{ a.category.name }}</span>{% endif %}
+                    <span class="gx-count"><i class="far fa-images" aria-hidden="true"></i> {{ a.photo_count|persian_digits }}</span>
+                </div>
+                <div class="gx-album-body">
+                    <h3 class="gx-album-title">{{ a.title }}</h3>
+                    <div class="gx-meta">
+                        {% if a.event_date %}<span><i class="far fa-calendar" aria-hidden="true"></i>{{ a.event_date|jalali_date }}</span>{% endif %}
+                        {% if a.location %}<span><i class="fas fa-map-marker-alt" aria-hidden="true"></i>{{ a.location }}</span>{% endif %}
+                    </div>
+                </div>
+            </a>
             {% endfor %}
         </div>
-        {% else %}
-        <div class="text-center py-5 text-muted">
-            <i class="fas fa-images fa-3x mb-3 d-block opacity-25"></i>
-            تصویری در گالری ثبت نشده است.
+        {% elif active_cat or active_year or q %}
+        <div class="gx-empty">
+            <i class="fas fa-search" aria-hidden="true"></i>
+            مراسمی با این مشخصات پیدا نشد.
+            <div class="mt-3"><a class="gx-chip" href="{% url 'core:gallery' %}">نمایش همهٔ مراسم‌ها</a></div>
+        </div>
+        {% endif %}
+
+        {% if loose_images %}
+            {% if albums or featured %}<h2 class="gx-section-title"><i class="far fa-images" aria-hidden="true"></i> سایر تصاویر</h2>{% endif %}
+            <div class="gx-masonry" data-gallery>
+                {% for img in loose_images %}
+                <button type="button" class="gx-photo" data-src="{{ img.image.url }}" data-caption="{{ img.caption }}" data-credit="{{ img.photographer }}" aria-label="نمایش بزرگ {{ img.caption|default:'عکس' }}">
+                    <img src="{{ img.image.url }}" alt="{{ img.caption }}" loading="lazy" decoding="async">
+                    {% if img.caption %}<figcaption>{{ img.caption }}</figcaption>{% endif %}
+                </button>
+                {% endfor %}
+            </div>
+        {% elif not albums and not featured and not active_cat and not active_year and not q %}
+        <div class="gx-empty">
+            <i class="fas fa-images" aria-hidden="true"></i>
+            هنوز تصویری در گالری ثبت نشده است.
         </div>
         {% endif %}
     </div>
 </section>
 {% endblock %}
+
+{% block extra_js %}<script src="{% static_v 'js/gallery_lightbox.js' %}" defer></script>{% endblock %}
