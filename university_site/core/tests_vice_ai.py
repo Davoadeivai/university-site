@@ -63,7 +63,17 @@ class AiViceTests(TestCase):
         page = self.client.get(reverse('core:presidency'))
         self.assertNotIn(self.vice, page.context['deputies'])
 
+    def test_head_photo_and_biography_are_on_the_page(self):
+        page = self.client.get(self.url)
+        for text in ('دکتر محمد عنبری', 'رئیس مرکز هوش مصنوعی و نوآوری',
+                     'بیوگرافی', 'dr-anbari.webp'):
+            self.assertContains(page, text)
+        self.assertTrue(finders.find(self.vice.default_photo))
+        self.assertContains(self.client.get(reverse('core:vices_list')),
+                            'dr-anbari.webp')
+
     def test_nameless_deputy_is_not_listed_as_a_person(self):
+        VicePresidency.objects.filter(pk=self.vice.pk).update(full_name='')
         page = self.client.get(reverse('core:presidency'))
         self.assertNotIn(self.vice, page.context['deputies'])
 
@@ -99,7 +109,7 @@ class AiCenterAdminTests(TestCase):
     def test_everything_is_in_its_own_section(self):
         page = self.client.get(
             reverse('admin:core_aicenter_changelist'), follow=True)
-        self.assertContains(page, 'نام مدیر مرکز')
+        self.assertContains(page, 'نام رئیس مرکز')
         self.assertEqual(
             self._get('aicenterunit_changelist').context['cl'].queryset.count(), 25)
         self.assertEqual(

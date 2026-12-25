@@ -51,8 +51,16 @@
 .vai-panel h3 { margin-block-end: 8px; }
 .vai-vision { background: var(--v-navy); border-color: var(--v-navy); color: #e9f1fc; }
 .vai-vision h3 { color: var(--v-teal); }
-.vai-person { display: grid; gap: 4px; justify-items: center; text-align: center; }
-.vai-person img { border-radius: 50%; object-fit: cover; }
+.vai-head { display: grid; gap: clamp(24px, 4vw, 52px); grid-template-columns: minmax(0, 340px) minmax(0, 1fr); align-items: start; }
+.vai-head-card img { inline-size: 100%; block-size: auto; border-radius: 14px; display: block; margin-block-end: 18px; }
+.vai-head-card h2 { font-size: 23px; margin: 0; }
+.vai-head-card .vai-role { color: var(--v-blue); font-weight: 700; margin-block: 4px; }
+.vai-head-card h3 { margin-block: 20px 8px; }
+.vai-roles { list-style: none; margin: 0; padding: 0; font-size: 14px; color: var(--v-soft); }
+.vai-roles li { padding-block: 7px; border-block-start: 1px solid var(--v-line); text-align: right; }
+.vai-head h3 { font-size: 19px; }
+.vai-head > div + div > h3 { margin-block: 30px 10px; }
+.vai-head > div + div > h3:first-child { margin-block-start: 0; }
 
 .vai-groups, .vai-tiles { list-style: none; margin: 0; padding: 0; display: grid; }
 .vai-groups { grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); column-gap: 36px; }
@@ -105,6 +113,7 @@
     .vai-tiles-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
-    .vai-about, .vai-product { grid-template-columns: minmax(0, 1fr); }
+    .vai-about, .vai-product, .vai-head { grid-template-columns: minmax(0, 1fr); }
+    .vai-head-card img { max-inline-size: 340px; }
 }
 @media (prefers-reduced-motion: reduce) { .vai-card { transition: none; } }

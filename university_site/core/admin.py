@@ -911,9 +911,11 @@ class AiCenterAdmin(admin.ModelAdmin):
                   'description': 'عنوان اگر خالی بماند، «مرکز هوش مصنوعی و '
                                  'نوآوری» نمایش داده می‌شود.'}),
         ('معرفی', {'fields': ('description', 'goals', 'duties')}),
-        ('مدیر مرکز', {'fields': (
+        ('رئیس مرکز', {'fields': (
             'full_name', 'academic_rank', 'photo',
             ('email', 'phone', 'office'), 'message')}),
+        ('بیوگرافی رئیس مرکز', {'fields': (
+            'bio', 'resume', 'education', 'achievements')}),
     )
 
     # صفحه یک رکورد دارد؛ ساختن دومی یا حذفش صفحه را خالی می‌کند
@@ -926,8 +928,11 @@ class AiCenterAdmin(admin.ModelAdmin):
     def get_form(self, request, obj=None, **kwargs):
         form = super().get_form(request, obj, **kwargs)
         for name, label in (('title', 'عنوان مرکز'),
-                            ('full_name', 'نام مدیر مرکز'),
-                            ('message', 'پیام مدیر مرکز'),
+                            ('full_name', 'نام رئیس مرکز'),
+                            ('message', 'پیام رئیس مرکز'),
+                            ('resume', 'جایگاه تخصصی (هر خط یک مورد)'),
+                            ('education', 'سوابق علمی و تحصیلات'),
+                            ('achievements', 'افتخارات (هر خط یک مورد)'),
                             ('description', 'معرفی مرکز'),
                             ('goals', 'چشم‌انداز')):
             if name in form.base_fields:

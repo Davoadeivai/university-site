@@ -46,9 +46,9 @@
 
                 <article class="vice-card">
                     <header class="vice-card-head">
-                        {% if row.vice and row.vice.photo %}
+                        {% if row.vice and row.vice.photo_url %}
                         <img loading="lazy" decoding="async"
-                             src="{{ row.vice.photo.url }}"
+                             src="{{ row.vice.photo_url }}"
                              alt="{{ row.vice.full_name }}" class="vice-photo">
                         {% else %}
                         <span class="vice-photo vice-photo-empty" aria-hidden="true">

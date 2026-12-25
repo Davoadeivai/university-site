@@ -1180,6 +1180,8 @@ class VicePresidency(models.Model):
     full_name      = models.CharField(_('نام معاون'), max_length=200, blank=True)
     academic_rank  = models.CharField(_('مرتبه علمی'), max_length=200, blank=True)
     photo          = models.ImageField(_('تصویر'), upload_to='vices/', blank=True, null=True)
+    # عکسی که با خودِ کد می‌آید؛ عکسِ آپلودشده در پنل بر آن مقدم است
+    default_photo  = models.CharField(max_length=200, blank=True, editable=False)
     bio            = models.TextField(_('بیوگرافی'), blank=True)
     education      = models.TextField(_('سوابق تحصیلی'), blank=True)
     resume         = models.TextField(_('سوابق اجرایی'), blank=True)
@@ -1205,6 +1207,23 @@ class VicePresidency(models.Model):
 
     def __str__(self):
         return self.display_name
+
+    @property
+    def photo_url(self) -> str:
+        if self.photo:
+            return self.photo.url
+        if self.default_photo:
+            from django.templatetags.static import static
+            return static(self.default_photo)
+        return ''
+
+    @property
+    def resume_list(self) -> list:
+        return _lines(self.resume)
+
+    @property
+    def achievement_list(self) -> list:
+        return _lines(self.achievements)
 
     def get_absolute_url(self) -> str:
         from django.urls import reverse

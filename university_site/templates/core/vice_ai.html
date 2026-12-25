@@ -40,17 +40,8 @@
             {% if vice.duties %}<h3>شرح وظایف</h3><div class="vai-prose">{{ vice.duties|linebreaks }}</div>{% endif %}
         </div>
         <aside>
-            {% if vice.full_name %}
-            <div class="vai-panel vai-person">
-                {% if vice.photo %}<img src="{{ vice.photo.url }}" alt="{{ vice.full_name }}" width="96" height="96">{% endif %}
-                <strong>{{ vice.full_name }}</strong>
-                {% if vice.academic_rank %}<span>{{ vice.academic_rank }}</span>{% endif %}
-                {% if vice.phone %}<a href="tel:{{ vice.phone }}" dir="ltr">{{ vice.phone }}</a>{% endif %}
-                {% if vice.email %}<a href="mailto:{{ vice.email }}" dir="ltr">{{ vice.email }}</a>{% endif %}
-                {% if vice.office %}<span>اتاق {{ vice.office }}</span>{% endif %}
-            </div>
-            {% elif request.user.is_staff %}
-            <p class="vai-panel">نام مدیر مرکز هنوز ثبت نشده است. <a href="{% url 'admin:core_aicenter_change' vice.pk %}">تکمیل در پنل</a></p>
+            {% if not vice.full_name and request.user.is_staff %}
+            <p class="vai-panel">نام رئیس مرکز هنوز ثبت نشده است. <a href="{% url 'admin:core_aicenter_change' vice.pk %}">تکمیل در پنل</a></p>
             {% endif %}
             {% if vice.goals %}
             <div class="vai-panel vai-vision"><h3>چشم‌انداز</h3>{{ vice.goals|linebreaks }}</div>
@@ -61,8 +52,33 @@
 </section>
 {% endif %}
 
+{% if vice.full_name %}
+<section class="vai-sec vai-tint" id="head">
+    <div class="container vai-head">
+        <div class="vai-head-card">
+            {% if vice.photo_url %}<img src="{{ vice.photo_url }}" alt="{{ vice.full_name }}، رئیس مرکز هوش مصنوعی و نوآوری">{% endif %}
+            <h2>{{ vice.full_name }}</h2>
+            <p class="vai-role">رئیس مرکز هوش مصنوعی و نوآوری</p>
+            {% if vice.academic_rank %}<p>{{ vice.academic_rank }}</p>{% endif %}
+            {% if vice.phone %}<p><a href="tel:{{ vice.phone }}" dir="ltr">{{ vice.phone }}</a></p>{% endif %}
+            {% if vice.email %}<p><a href="mailto:{{ vice.email }}" dir="ltr">{{ vice.email }}</a></p>{% endif %}
+            {% if vice.office %}<p>اتاق {{ vice.office }}</p>{% endif %}
+            {% if vice.resume_list %}
+            <h3>جایگاه تخصصی</h3>
+            <ul class="vai-roles">{% for line in vice.resume_list %}<li dir="auto">{{ line }}</li>{% endfor %}</ul>
+            {% endif %}
+        </div>
+        <div>
+            {% if vice.bio %}<h3>بیوگرافی</h3><div class="vai-prose">{{ vice.bio|linebreaks }}</div>{% endif %}
+            {% if vice.education %}<h3>سوابق علمی و تحصیلات</h3><div class="vai-prose">{{ vice.education|linebreaks }}</div>{% endif %}
+            {% if vice.achievement_list %}<h3>افتخارات و دستاوردهای علمی</h3><ul class="vai-list">{% for line in vice.achievement_list %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
 {% if by_kind.group %}
-<section class="vai-sec vai-tint" id="groups">
+<section class="vai-sec{% if not vice.full_name %} vai-tint{% endif %}" id="groups">
     <div class="container">
         <h2>گروه‌های تخصصی</h2>
         <ul class="vai-groups">
@@ -83,7 +99,7 @@
 {% endif %}
 
 {% if projects %}
-<section class="vai-sec" id="products">
+<section class="vai-sec{% if vice.full_name %} vai-tint{% endif %}" id="products">
     <div class="container">
         <h2>محصولات و دستاوردهای فناورانه</h2>
         <div class="vai-products vai-products-main">
@@ -94,7 +110,7 @@
 {% endif %}
 
 {% if by_kind.lab %}
-<section class="vai-sec vai-tint" id="labs">
+<section class="vai-sec{% if not vice.full_name %} vai-tint{% endif %}" id="labs">
     <div class="container">
         <h2>آزمایشگاه‌ها و زیرساخت‌های برنامه‌ریزی‌شده</h2>
         <ul class="vai-tiles">
@@ -110,7 +126,7 @@
 {% endif %}
 
 {% if by_kind.program %}
-<section class="vai-sec" id="programs">
+<section class="vai-sec{% if vice.full_name %} vai-tint{% endif %}" id="programs">
     <div class="container">
         <h2>همکاری، آموزش و ارتباط با صنعت</h2>
         <div class="vai-programs">
@@ -127,7 +143,7 @@
 {% endif %}
 
 {% if by_kind.core %}
-<section class="vai-sec vai-tint" id="cores">
+<section class="vai-sec{% if not vice.full_name %} vai-tint{% endif %}" id="cores">
     <div class="container">
         <h2>هسته‌های پشتیبان و راهبری</h2>
         <p class="vai-prose">این هسته‌ها وظیفه پشتیبانی مشترک از گروه‌های تخصصی و تسهیل اجرای برنامه‌های مرکز را بر عهده دارند.</p>
