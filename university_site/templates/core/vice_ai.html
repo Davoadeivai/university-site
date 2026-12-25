@@ -3,7 +3,7 @@
 
 {% comment %}
 مرکز هوش مصنوعی و نوآوری، زیر حوزهٔ ریاست. همهٔ محتوا از پنل می‌آید
-(معاونت‌ها ← مرکز هوش مصنوعی): گروه‌ها و آزمایشگاه‌ها از «واحدها» بر
+(حوزه ریاست ← مرکز هوش مصنوعی و نوآوری): گروه‌ها و آزمایشگاه‌ها از «واحدها» بر
 اساس نوع، و محصولات از «دستاوردها».
 {% endcomment %}
 
@@ -50,7 +50,7 @@
                 {% if vice.office %}<span>اتاق {{ vice.office }}</span>{% endif %}
             </div>
             {% elif request.user.is_staff %}
-            <p class="vai-panel">نام مدیر مرکز هنوز ثبت نشده است. <a href="{% url 'admin:core_vicepresidency_change' vice.pk %}">تکمیل در پنل</a></p>
+            <p class="vai-panel">نام مدیر مرکز هنوز ثبت نشده است. <a href="{% url 'admin:core_aicenter_change' vice.pk %}">تکمیل در پنل</a></p>
             {% endif %}
             {% if vice.goals %}
             <div class="vai-panel vai-vision"><h3>چشم‌انداز</h3>{{ vice.goals|linebreaks }}</div>

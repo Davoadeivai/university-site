@@ -1358,6 +1358,53 @@ class ViceAchievement(models.Model):
         return _lines(self.applications)
 
 
+# ─── مرکز هوش مصنوعی و نوآوری ─────────────────────────────────
+#
+# همان جدول‌های معاونت، با نام و جای خودش در پنل: مرکز زیر حوزهٔ ریاست
+# است و مدیر سایت نباید آن را میان معاونت‌ها پیدا کند.
+
+class _AiCenterManager(models.Manager):
+    def __init__(self, lookup='vice_type'):
+        super().__init__()
+        self.lookup = lookup
+
+    def deconstruct(self):
+        return (False, '%s.%s' % (type(self).__module__, type(self).__name__),
+                None, [self.lookup], {})
+
+    def get_queryset(self):
+        return super().get_queryset().filter(**{self.lookup: 'ai_innovation'})
+
+
+class AiCenter(VicePresidency):
+    objects = _AiCenterManager()
+
+    class Meta:
+        proxy = True
+        verbose_name = _('مرکز هوش مصنوعی و نوآوری')
+        verbose_name_plural = _('مرکز هوش مصنوعی و نوآوری')
+
+
+class AiCenterUnit(ViceUnit):
+    objects = _AiCenterManager('vice__vice_type')
+
+    class Meta:
+        proxy = True
+        ordering = ['kind', 'order']
+        verbose_name = _('بخش مرکز هوش مصنوعی و نوآوری')
+        verbose_name_plural = _('مرکز هوش مصنوعی و نوآوری — گروه‌ها و آزمایشگاه‌ها')
+
+
+class AiCenterProduct(ViceAchievement):
+    objects = _AiCenterManager('vice__vice_type')
+
+    class Meta:
+        proxy = True
+        ordering = ['order']
+        verbose_name = _('محصول مرکز هوش مصنوعی و نوآوری')
+        verbose_name_plural = _('مرکز هوش مصنوعی و نوآوری — محصولات')
+
+
 # ─── چارت سازمانی ───────────────────────────────────────────────
 
 class OrganizationalChart(models.Model):

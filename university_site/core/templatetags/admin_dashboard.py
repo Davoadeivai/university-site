@@ -31,6 +31,9 @@ MODEL_HELP = {
     'publicrelations': 'روابط عمومی',
     'pressrelease': 'بیانیه‌ها و اخبار روابط عمومی',
     'securityoffice': 'حراست',
+    'aicenter': 'معرفی و مدیر مرکز هوش مصنوعی و نوآوری',
+    'aicenterunit': 'گروه‌ها، آزمایشگاه‌ها، همکاری‌ها و هسته‌های مرکز',
+    'aicenterproduct': 'محصولات مرکز هوش مصنوعی و نوآوری و پوسترهایشان',
     'vicepresidency': 'معاونت‌های سازمانی',
     'viceunit': 'واحدهای زیرمجموعه معاونت‌ها',
     'viceachievement': 'دستاوردهای معاونت‌ها',
@@ -95,11 +98,14 @@ SECTION_MAP = {
         'sitesettings', 'institutiongoal', 'boardmember',
         'cityinfo', 'cityattraction', 'organizationalchart',
     ),
-    'ریاست و معاونت‌ها': (
-        'presidencyoffice', 'presidencyofficeunit', 'officeunit', 'deputyvice',
-        'vicepresidency', 'viceunit', 'viceachievement',
-        'internationaloffice', 'internationalactivity',
+    'حوزه ریاست': (
+        'presidencyoffice', 'presidencyofficeunit', 'officeunit',
+        'aicenter', 'aicenterunit', 'aicenterproduct',
         'publicrelations', 'pressrelease', 'securityoffice',
+    ),
+    'معاونت‌ها': (
+        'deputyvice', 'vicepresidency', 'viceunit', 'viceachievement',
+        'internationaloffice', 'internationalactivity',
         'graduatestudiesinfo',
     ),
     'مالی و اسناد': (

@@ -688,7 +688,7 @@ def public_live_search(request):
             VicePresidency, ['title', 'description'],
             lambda v: v.get_absolute_url(),
             'page', 'pages', 'معاونت', limit=5,
-            only={'is_active': True}, label=lambda v: v.title,
+            only={'is_active': True}, label=lambda v: v.display_name,
         )
         collect(
             ViceUnit, ['title', 'description'],

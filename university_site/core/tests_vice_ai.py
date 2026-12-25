@@ -72,3 +72,55 @@ class AiViceTests(TestCase):
         self.assertEqual(
             self.client.get(product.get_absolute_url()).status_code, 404)
         self.assertEqual(self.client.get(self.url + 'nope/').status_code, 404)
+
+
+class AiCenterAdminTests(TestCase):
+    """در پنل هم زیر حوزهٔ ریاست است، نه میان معاونت‌ها."""
+
+    def setUp(self):
+        from django.contrib.auth.models import User
+        self.client.force_login(
+            User.objects.create_superuser('root', 'r@x.ir', 'x'))
+        self.center = VicePresidency.objects.get(vice_type='ai_innovation')
+        self.product = self.center.projects.get(slug='ecomind')
+
+    def _get(self, name, *args):
+        return self.client.get(reverse('admin:core_' + name, args=args))
+
+    def test_vice_lists_no_longer_carry_it(self):
+        for name in ('vicepresidency', 'viceunit', 'viceachievement'):
+            with self.subTest(name=name):
+                page = self._get(name + '_changelist')
+                self.assertEqual(page.context['cl'].queryset.count(), 0)
+        self.assertNotContains(self._get('vicepresidency_add'),
+                               'value="ai_innovation"')
+
+    def test_everything_is_in_its_own_section(self):
+        page = self.client.get(
+            reverse('admin:core_aicenter_changelist'), follow=True)
+        self.assertContains(page, 'نام مدیر مرکز')
+        self.assertEqual(
+            self._get('aicenterunit_changelist').context['cl'].queryset.count(), 25)
+        self.assertEqual(
+            self._get('aicenterproduct_changelist').context['cl'].queryset.count(), 10)
+        self.assertContains(
+            self._get('aicenterproduct_change', self.product.pk), 'اکومایند')
+
+    def test_a_new_product_lands_on_the_page(self):
+        response = self.client.post(
+            reverse('admin:core_aicenterproduct_add'),
+            {'title': 'محصول تازه', 'slug': 'taze', 'order': 20,
+             'is_active': 'on'})
+        self.assertEqual(response.status_code, 302)
+        self.assertContains(self.client.get(reverse('core:ai_center')),
+                            'محصول تازه')
+
+    def test_dashboard_files_it_under_presidency(self):
+        from core.templatetags.admin_dashboard import _section_for
+        for key in ('aicenter', 'aicenterunit', 'aicenterproduct'):
+            self.assertEqual(_section_for(key), 'حوزه ریاست')
+
+    def test_presidency_pages_link_to_it(self):
+        for name in ('core:presidency', 'core:presidency_office'):
+            html = self.client.get(reverse(name)).content.decode()
+            self.assertEqual(html.count('href="%s"' % reverse('core:ai_center')), 2)

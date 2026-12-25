@@ -20,6 +20,7 @@ from .models import (
     PublicRelations, PressRelease,
     SecurityOffice,
     VicePresidency, ViceUnit, ViceUnitLink, ViceAchievement,
+    AiCenter, AiCenterUnit, AiCenterProduct,
     BankAccount, PaymentIdentifier, DownloadableDocument,
     GraduateStudiesInfo,
     HomeFeature, HomeSection, AboutSection,
@@ -778,10 +779,33 @@ class ViceAchievementInline(admin.TabularInline):
     show_change_link = True
 
 
+class WithoutAiCenterMixin:
+    """مرکز هوش مصنوعی بخش خودش را زیر حوزهٔ ریاست دارد."""
+    ai_lookup = 'vice__vice_type'
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).exclude(
+            **{self.ai_lookup: 'ai_innovation'})
+
+    def formfield_for_choice_field(self, db_field, request, **kwargs):
+        field = super().formfield_for_choice_field(db_field, request, **kwargs)
+        if db_field.name == 'vice_type':
+            field.choices = [c for c in field.choices
+                             if c[0] != 'ai_innovation']
+        return field
+
+    def formfield_for_foreignkey(self, db_field, request, **kwargs):
+        if db_field.name == 'vice':
+            kwargs['queryset'] = VicePresidency.objects.exclude(
+                vice_type='ai_innovation')
+        return super().formfield_for_foreignkey(db_field, request, **kwargs)
+
+
 @admin.register(VicePresidency)
-class VicePresidencyAdmin(CompletenessAdminMixin, admin.ModelAdmin):
-    # «عنوان» مستقیم از همین فهرست ویرایش می‌شود: شش معاونت یعنی
-    # شش بار بازکردن فرم، برای عوض‌کردن شش کلمه.
+class VicePresidencyAdmin(WithoutAiCenterMixin, CompletenessAdminMixin, admin.ModelAdmin):
+    ai_lookup = 'vice_type'
+    # «عنوان» مستقیم از همین فهرست ویرایش می‌شود: پنج معاونت یعنی
+    # پنج بار بازکردن فرم، برای عوض‌کردن پنج کلمه.
     list_display  = ['get_vice_type_display', 'title', 'full_name', 'academic_rank', 'phone', 'is_active', 'completeness']
     list_editable = ['title', 'is_active']
     list_filter   = ['vice_type', 'is_active']
@@ -859,7 +883,7 @@ class ViceUnitLinkAdmin(admin.ModelAdmin):
 
 
 @admin.register(ViceUnit)
-class ViceUnitAdmin(admin.ModelAdmin):
+class ViceUnitAdmin(WithoutAiCenterMixin, admin.ModelAdmin):
     list_display  = ['name', 'vice', 'kind', 'link', 'manager', 'phone',
                      'order', 'is_active']
     list_editable = ['link', 'order', 'is_active']
@@ -869,12 +893,90 @@ class ViceUnitAdmin(admin.ModelAdmin):
 
 
 @admin.register(ViceAchievement)
-class ViceAchievementAdmin(admin.ModelAdmin):
+class ViceAchievementAdmin(WithoutAiCenterMixin, admin.ModelAdmin):
     list_display  = ['title', 'vice', 'status', 'year', 'is_active']
     list_editable = ['is_active']
     list_filter   = ['vice', 'is_active']
     search_fields = ['title', 'title_en', 'description']
     list_select_related = ('vice',)
+
+
+# ─── مرکز هوش مصنوعی و نوآوری (زیر حوزهٔ ریاست) ────────────────
+
+@admin.register(AiCenter)
+class AiCenterAdmin(admin.ModelAdmin):
+    list_display = ['display_name', 'full_name', 'phone', 'is_active']
+    fieldsets = (
+        ('مرکز', {'fields': ('title', 'is_active'),
+                  'description': 'عنوان اگر خالی بماند، «مرکز هوش مصنوعی و '
+                                 'نوآوری» نمایش داده می‌شود.'}),
+        ('معرفی', {'fields': ('description', 'goals', 'duties')}),
+        ('مدیر مرکز', {'fields': (
+            'full_name', 'academic_rank', 'photo',
+            ('email', 'phone', 'office'), 'message')}),
+    )
+
+    # صفحه یک رکورد دارد؛ ساختن دومی یا حذفش صفحه را خالی می‌کند
+    def has_add_permission(self, request):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def get_form(self, request, obj=None, **kwargs):
+        form = super().get_form(request, obj, **kwargs)
+        for name, label in (('title', 'عنوان مرکز'),
+                            ('full_name', 'نام مدیر مرکز'),
+                            ('message', 'پیام مدیر مرکز'),
+                            ('description', 'معرفی مرکز'),
+                            ('goals', 'چشم‌انداز')):
+            if name in form.base_fields:
+                form.base_fields[name].label = label
+        if 'title' in form.base_fields:
+            form.base_fields['title'].help_text = ''
+        return form
+
+    def changelist_view(self, request, extra_context=None):
+        from django.shortcuts import redirect
+        obj = AiCenter.objects.first()
+        if obj is not None:
+            return redirect('admin:core_aicenter_change', obj.pk)
+        return super().changelist_view(request, extra_context=extra_context)
+
+
+class AiCenterChildAdmin(admin.ModelAdmin):
+    """ردیف‌های مرکز: لازم نیست کسی «معاونت» را انتخاب کند."""
+    exclude = ['vice']
+
+    def has_add_permission(self, request):
+        return (super().has_add_permission(request)
+                and AiCenter.objects.exists())
+
+    def save_model(self, request, obj, form, change):
+        if not obj.vice_id:
+            obj.vice_id = AiCenter.objects.values_list('pk', flat=True)[0]
+        super().save_model(request, obj, form, change)
+
+
+@admin.register(AiCenterUnit)
+class AiCenterUnitAdmin(AiCenterChildAdmin):
+    list_display = ['name', 'kind', 'manager', 'order', 'is_active']
+    list_editable = ['order', 'is_active']
+    list_filter = ['kind', 'is_active']
+    search_fields = ['name', 'name_en', 'duties']
+    fields = ['kind', 'name', 'name_en', 'icon', 'manager', 'duties',
+              'order', 'is_active']
+
+
+@admin.register(AiCenterProduct)
+class AiCenterProductAdmin(AiCenterChildAdmin):
+    list_display = ['title', 'title_en', 'status', 'order', 'is_active']
+    list_editable = ['order', 'is_active']
+    list_filter = ['is_active']
+    search_fields = ['title', 'title_en', 'description']
+    fields = ['title', 'title_en', 'slug', 'status', 'image', 'description',
+              'body', 'features', 'applications', 'goal', 'note', 'slogan',
+              'order', 'is_active']
 
 
 # ─── چارت سازمانی ───────────────────────────────────────────────
