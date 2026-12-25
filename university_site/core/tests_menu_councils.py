@@ -386,12 +386,12 @@ class NestedDeputyMenuTests(TestCase):
         self.assertIn('.vice-sub .nav-dd-sub:hover', css)
 
     def test_each_deputy_gets_its_own_hue(self):
-        """شش زیرمنو با یک رنگ، از هم قابل تشخیص نبودند."""
+        """پنج زیرمنو با یک رنگ، از هم قابل تشخیص نبودند."""
         import re
 
         nav = self._nav()
         hues = set(re.findall(r'vice-hue-[0-9]', nav))
-        self.assertEqual(len(hues), 6)
+        self.assertEqual(len(hues), 5)
 
     def test_every_hue_stays_legible_on_the_panel(self):
         """رنگِ متمایز نباید به بهای خوانایی تمام شود."""

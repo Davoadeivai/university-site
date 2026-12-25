@@ -2,9 +2,9 @@
 {% load static assets %}
 
 {% comment %}
-معاونت هوش مصنوعی و نوآوری. همهٔ محتوا از پنل می‌آید: معرفی از خودِ
-معاونت، گروه‌ها و آزمایشگاه‌ها از «واحدها» (بر اساس نوع)، و محصولات از
-«دستاوردها». لنگرهای صفحه در core/vices.py (AI_SECTIONS) هم آمده‌اند.
+مرکز هوش مصنوعی و نوآوری، زیر حوزهٔ ریاست. همهٔ محتوا از پنل می‌آید
+(معاونت‌ها ← مرکز هوش مصنوعی): گروه‌ها و آزمایشگاه‌ها از «واحدها» بر
+اساس نوع، و محصولات از «دستاوردها».
 {% endcomment %}
 
 {% block meta_description %}{{ page_title }} موسسه آموزش عالی علامه امینی — گروه‌های تخصصی، محصولات فناورانه، آزمایشگاه‌ها و همکاری‌ها{% endblock %}
@@ -17,7 +17,7 @@
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="{% url 'core:home' %}">صفحه اصلی</a></li>
-                <li class="breadcrumb-item"><a href="{% url 'core:vices_list' %}">معاونت‌ها</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'core:presidency' %}">حوزه ریاست</a></li>
                 <li class="breadcrumb-item active" aria-current="page">{{ page_title }}</li>
             </ol>
         </nav>
@@ -50,7 +50,7 @@
                 {% if vice.office %}<span>اتاق {{ vice.office }}</span>{% endif %}
             </div>
             {% elif request.user.is_staff %}
-            <p class="vai-panel">نام معاون هنوز ثبت نشده است. <a href="{% url 'admin:core_vicepresidency_change' vice.pk %}">تکمیل در پنل</a></p>
+            <p class="vai-panel">نام مدیر مرکز هنوز ثبت نشده است. <a href="{% url 'admin:core_vicepresidency_change' vice.pk %}">تکمیل در پنل</a></p>
             {% endif %}
             {% if vice.goals %}
             <div class="vai-panel vai-vision"><h3>چشم‌انداز</h3>{{ vice.goals|linebreaks }}</div>

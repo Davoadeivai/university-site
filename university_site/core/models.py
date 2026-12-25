@@ -1165,7 +1165,9 @@ class VicePresidency(models.Model):
         ('construction',  _('معاونت فنی و عمرانی')),
         ('research',      _('معاونت پژوهشی و فناوری')),
         ('development',   _('معاونت توسعه و منابع انسانی')),
-        ('ai_innovation', _('معاونت هوش مصنوعی و نوآوری')),
+        # معاونت نیست: مرکزی زیر حوزهٔ ریاست که از همین مدل استفاده می‌کند
+        # و در منو و فهرست معاونت‌ها نمی‌آید.
+        ('ai_innovation', _('مرکز هوش مصنوعی و نوآوری')),
     ]
     vice_type      = models.CharField(_('نوع معاونت'), max_length=20, choices=VICE_TYPE_CHOICES, unique=True)
     # عنوان معاونت تا امروز فقط از فهرست ثابتِ بالا می‌آمد و موسسه
@@ -1205,6 +1207,12 @@ class VicePresidency(models.Model):
     def __str__(self):
         return self.display_name
 
+    def get_absolute_url(self) -> str:
+        from django.urls import reverse
+        if self.vice_type == 'ai_innovation':
+            return reverse('core:ai_center')
+        return reverse('core:vice_detail', args=[self.vice_type])
+
 
 class ViceUnitLink(models.Model):
     """نشانیِ یک واحدِ چارت، که در کد صفحه‌ای برایش تعریف نشده.
@@ -1242,7 +1250,7 @@ def _lines(text) -> list:
 
 class ViceUnit(models.Model):
     """واحدها / ادارات زیرمجموعه هر معاونت"""
-    # معاونت هوش مصنوعی و نوآوری چند جنس زیرمجموعه دارد که در صفحه‌اش
+    # مرکز هوش مصنوعی و نوآوری چند جنس زیرمجموعه دارد که در صفحه‌اش
     # زیر تیترهای جدا می‌آیند. بقیهٔ معاونت‌ها همان «واحد» پیش‌فرض‌اند.
     KIND_CHOICES = [
         ('unit',    _('واحد / اداره')),
@@ -1336,6 +1344,8 @@ class ViceAchievement(models.Model):
         if not self.slug:
             return ''
         from django.urls import reverse
+        if self.vice.vice_type == 'ai_innovation':
+            return reverse('core:ai_product', args=[self.slug])
         return reverse('core:vice_product',
                        args=[self.vice.vice_type, self.slug])
 

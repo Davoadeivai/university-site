@@ -732,7 +732,8 @@ def presidency(request):
     office = PresidencyOffice.objects.first()
     context = {
         'office': office,
-        'deputies': VicePresidency.objects.filter(is_active=True).exclude(full_name=''),
+        'deputies': VicePresidency.objects.filter(is_active=True).exclude(
+            full_name='').exclude(vice_type='ai_innovation'),
         'page_title': 'ریاست موسسه',
     }
     return render(request, 'core/presidency.html', context)
@@ -828,8 +829,20 @@ def vices_list(request):
     })
 
 
+def ai_center(request):
+    """مرکز هوش مصنوعی و نوآوری — زیر حوزهٔ ریاست."""
+    return _vice_page(request, 'ai_innovation')
+
+
 def vice_detail(request, vice_type):
     """صفحه جزئیات یک معاونت"""
+    if vice_type == 'ai_innovation':
+        # چند ساعتی معاونت بود؛ لینک‌های پخش‌شده نباید بشکنند
+        return redirect('core:ai_center', permanent=True)
+    return _vice_page(request, vice_type)
+
+
+def _vice_page(request, vice_type):
     VALID = [v[0] for v in VicePresidency.VICE_TYPE_CHOICES]
     if vice_type not in VALID:
         from django.http import Http404
@@ -859,8 +872,18 @@ def vice_detail(request, vice_type):
     return render(request, 'core/vice_detail.html', context)
 
 
+def ai_product(request, slug):
+    return _product_page(request, 'ai_innovation', slug)
+
+
 def vice_product(request, vice_type, slug):
-    """صفحهٔ جزئیات یک محصول / دستاورد معاونت."""
+    if vice_type == 'ai_innovation':
+        return redirect('core:ai_product', slug=slug, permanent=True)
+    return _product_page(request, vice_type, slug)
+
+
+def _product_page(request, vice_type, slug):
+    """صفحهٔ جزئیات یک محصول / دستاورد."""
     from django.shortcuts import get_object_or_404
 
     products = ViceAchievement.objects.filter(

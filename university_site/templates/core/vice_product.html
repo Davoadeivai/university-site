@@ -12,7 +12,7 @@
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="{% url 'core:home' %}">صفحه اصلی</a></li>
-                <li class="breadcrumb-item"><a href="{% url 'core:vice_detail' vice.vice_type %}">{{ vice.display_name }}</a></li>
+                <li class="breadcrumb-item"><a href="{{ vice.get_absolute_url }}">{{ vice.display_name }}</a></li>
                 <li class="breadcrumb-item active" aria-current="page">{{ product.title }}</li>
             </ol>
         </nav>
@@ -50,7 +50,7 @@
     <div class="container">
         <h2>محصولات دیگر</h2>
         <div class="vai-products vai-products-4">{% for item in others %}{% include 'core/_vice_product_card.html' %}{% endfor %}</div>
-        <p class="vai-back"><a class="vai-btn" href="{% url 'core:vice_detail' vice.vice_type %}#products">همهٔ محصولات</a></p>
+        <p class="vai-back"><a class="vai-btn" href="{{ vice.get_absolute_url }}#products">همهٔ محصولات</a></p>
     </div>
 </section>
 {% endif %}

@@ -183,7 +183,7 @@ class TheSubmenuOpensInPlaceTests(TestCase):
 
 
 class EachBranchKeepsItsOwnColourTests(TestCase):
-    """شش معاونت، شش رنگ — و زیرمجموعه هم‌رنگِ رکنِ خودش."""
+    """پنج معاونت، پنج رنگ — و زیرمجموعه هم‌رنگِ رکنِ خودش."""
 
     def test_the_open_branch_is_tinted_by_its_vice(self):
         css = _css()
@@ -193,8 +193,8 @@ class EachBranchKeepsItsOwnColourTests(TestCase):
 
     def test_every_vice_has_a_hue_of_its_own(self):
         css = _css()
-        hues = {css[css.index('.vice-hue-%d {' % n):][:90] for n in range(1, 7)}
-        self.assertEqual(len(hues), 6)
+        hues = {css[css.index('.vice-hue-%d {' % n):][:90] for n in range(1, 6)}
+        self.assertEqual(len(hues), 5)
 
     def test_the_third_level_reads_as_deeper(self):
         css = _css()

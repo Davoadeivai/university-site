@@ -11,8 +11,7 @@
 اینجاست، نه دو ویرایش در دو جا.
 
 ترتیب همان است که سند اصلاحات موسسه خواسته: آموزشی، پژوهشی،
-اداری و مالی، دانشجویی، فنی و عمرانی. «هوش مصنوعی و نوآوری» در دی
-۱۴۰۵ به‌عنوان معاونت ششم به انتها اضافه شد.
+اداری و مالی، دانشجویی، فنی و عمرانی.
 """
 from __future__ import annotations
 
@@ -25,17 +24,6 @@ VICE_ORDER = [
     ('admin_finance', 'معاونت اداری و مالی', 'fa-coins'),
     ('student',       'معاونت دانشجویی',    'fa-user-group'),
     ('construction',  'معاونت فنی و عمرانی', 'fa-helmet-safety'),
-    ('ai_innovation', 'معاونت هوش مصنوعی و نوآوری', 'fa-microchip'),
-]
-
-# بخش‌های صفحهٔ معاونت هوش مصنوعی. دوازده گروه و ده محصول در منو یک
-# ستون سی‌ردیفه می‌شد، پس منو به بخش‌های صفحه می‌رود، نه تک‌تک ردیف‌ها.
-AI_SECTIONS = [
-    ('گروه‌های تخصصی', 'groups'),
-    ('محصولات و دستاوردهای فناورانه', 'products'),
-    ('آزمایشگاه‌ها و زیرساخت‌ها', 'labs'),
-    ('همکاری، آموزش و ارتباط با صنعت', 'programs'),
-    ('هسته‌های پشتیبان', 'cores'),
 ]
 
 # زیرمجموعه‌هایی که صفحهٔ ثابت خودشان را دارند (نه ردیف دیتابیس).
@@ -204,14 +192,8 @@ def build(vices_by_type: dict | None = None,
                         for group in graduate_groups
                     ]
                     break
-        if key == 'ai_innovation':
-            children += [
-                {'title': title, 'url': '%s#%s' % (_vice_url(key), anchor),
-                 'children': []}
-                for title, anchor in AI_SECTIONS
-            ]
         # واحدهای ثبت‌شده در پنل — بدون صفحهٔ اختصاصی، پس بدون لینک
-        elif vice is not None:
+        if vice is not None:
             children += [
                 {'title': unit.name,
                  'url': (unit.link or '').strip()
