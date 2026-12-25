@@ -120,7 +120,10 @@ class AiCenterAdminTests(TestCase):
         for key in ('aicenter', 'aicenterunit', 'aicenterproduct'):
             self.assertEqual(_section_for(key), 'حوزه ریاست')
 
-    def test_presidency_pages_link_to_it(self):
-        for name in ('core:presidency', 'core:presidency_office'):
+    def test_only_the_office_page_carries_the_card(self):
+        """در صفحهٔ ریاست به خواست موسسه فقط در منو می‌آید."""
+        link = 'href="%s"' % reverse('core:ai_center')
+        for name, times in (('core:presidency', 1),
+                            ('core:presidency_office', 2)):
             html = self.client.get(reverse(name)).content.decode()
-            self.assertEqual(html.count('href="%s"' % reverse('core:ai_center')), 2)
+            self.assertEqual(html.count(link), times)
