@@ -1,0 +1,110 @@
+/* معاونت هوش مصنوعی و نوآوری.
+   سند مرکز سرمه‌ای تیره، آبی فناوری و فیروزه‌ای خواسته؛ این رنگ‌ها فقط
+   زیر ‎.vai‎ هستند و بقیهٔ سایت عنابی می‌ماند. */
+.vai {
+    --v-navy: #0a1f44; --v-blue: #1559b7; --v-teal: #3fd0d8;
+    --v-ink: #14233c; --v-soft: #4b5b75; --v-bg: #fff; --v-tint: #f0f5fb;
+    --v-line: #d5e0ee;
+    background: var(--v-bg); color: var(--v-ink);
+}
+[data-theme="dark"] .vai {
+    --v-blue: #7db8ff; --v-ink: #e8eff9; --v-soft: #b3c2d8;
+    --v-bg: #0b1626; --v-tint: #101f35; --v-line: #24395a;
+}
+.vai h1, .vai h2, .vai h3 { color: inherit; font-weight: 800; text-wrap: balance; }
+.vai h2 { font-size: clamp(21px, 2.4vw, 28px); margin: 0 0 24px; }
+.vai h3 { font-size: 16.5px; line-height: 1.7; margin: 0; }
+.vai p { margin: 0; }
+.vai a { color: var(--v-blue); }
+.vai .vai-en { font-size: 13px; color: var(--v-soft); text-align: right; }
+.vai a:focus-visible { outline: 3px solid var(--v-teal); outline-offset: 3px; border-radius: 6px; }
+
+.vai-hero {
+    background: radial-gradient(90% 140% at 8% 0%, #1b5fb0 0%, rgba(27, 95, 176, 0) 60%), var(--v-navy);
+    color: #fff; padding-block: 28px clamp(44px, 6vw, 76px);
+}
+.vai-hero-sm { padding-block-end: 36px; }
+.vai-hero .breadcrumb { margin-block-end: clamp(20px, 4vw, 44px); }
+.vai-hero .breadcrumb-item, .vai-hero .breadcrumb-item.active,
+.vai-hero .breadcrumb-item::before { color: #c4d4ea !important; }
+.vai-hero .breadcrumb-item a { color: #fff; }
+.vai-hero h1 { font-size: clamp(27px, 4.4vw, 46px); line-height: 1.5; margin: 0; }
+.vai-hero .vai-slogan { font-size: clamp(16px, 2vw, 20px); color: var(--v-teal); margin-block: 6px; }
+.vai-hero .vai-en { color: #c4d4ea; font-size: 15px; }
+.vai-jump { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 28px; }
+.vai a.vai-btn {
+    display: inline-flex; align-items: center; min-block-size: 46px; padding-inline: 22px;
+    border-radius: 10px; background: var(--v-teal); color: #06203a; font-weight: 700; text-decoration: none;
+}
+.vai a.vai-btn:hover { background: #73e2e8; }
+.vai a.vai-btn-ghost { background: transparent; color: #fff; border: 1px solid #7d9cc6; }
+.vai a.vai-btn-ghost:hover { background: rgba(255, 255, 255, .12); }
+
+.vai-sec { padding-block: clamp(38px, 5vw, 64px); scroll-margin-block-start: 90px; }
+.vai-tint { background: var(--v-tint); }
+.vai-prose { line-height: 2.15; font-size: 15.5px; max-inline-size: 72ch; }
+.vai-prose p + p { margin-block-start: 14px; }
+.vai-about { display: grid; gap: 32px; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+.vai-about blockquote { grid-column: 1 / -1; }
+.vai-about aside { display: grid; gap: 18px; align-content: start; }
+.vai-panel { background: var(--v-tint); border: 1px solid var(--v-line); border-radius: 14px; padding: 22px; line-height: 2.05; }
+.vai-panel h3 { margin-block-end: 8px; }
+.vai-vision { background: var(--v-navy); border-color: var(--v-navy); color: #e9f1fc; }
+.vai-vision h3 { color: var(--v-teal); }
+.vai-person { display: grid; gap: 4px; justify-items: center; text-align: center; }
+.vai-person img { border-radius: 50%; object-fit: cover; }
+
+.vai-groups, .vai-tiles { list-style: none; margin: 0; padding: 0; display: grid; }
+.vai-groups { grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); column-gap: 36px; }
+.vai-groups li { display: flex; gap: 16px; padding-block: 20px; border-block-start: 1px solid var(--v-line); }
+.vai-groups li > i, .vai-tiles li > i { color: var(--v-blue); font-size: 22px; inline-size: 30px; text-align: center; margin-block-start: 4px; flex: none; }
+.vai-groups li p:last-child { font-size: 14px; line-height: 1.95; color: var(--v-soft); margin-block-start: 6px; }
+.vai-tiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.vai-tiles li { display: flex; gap: 14px; background: var(--v-bg); border: 1px solid var(--v-line); border-radius: 12px; padding: 18px; }
+.vai-prose + .vai-tiles { margin-block-start: 22px; }
+.vai-programs { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+
+.vai-list { margin: 0; padding: 0; list-style: none; }
+.vai-list li { position: relative; padding-inline-start: 22px; line-height: 1.95; margin-block-end: 6px; }
+.vai-list li::before { content: ''; position: absolute; inset-inline-start: 2px; inset-block-start: .75em; inline-size: 8px; block-size: 8px; border-radius: 2px; background: var(--v-teal); }
+.vai-programs .vai-list { margin-block-start: 12px; }
+
+.vai-products { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
+.vai-card { position: relative; display: flex; flex-direction: column; background: var(--v-bg); border: 1px solid var(--v-line); border-radius: 14px; overflow: hidden; transition: box-shadow 200ms ease; }
+.vai-card:hover { box-shadow: 0 10px 28px rgba(10, 31, 68, .18); }
+.vai-card-img { position: relative; aspect-ratio: 3 / 2; background: var(--v-navy); }
+.vai-card-img img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: top; }
+.vai-card-body { padding: 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; align-items: flex-start; }
+.vai-card-body p { font-size: 14px; line-height: 1.95; color: var(--v-soft); }
+.vai-card h3 a { color: inherit; text-decoration: none; }
+/* کل کارت قابل کلیک است، ولی لینک یکی است */
+.vai-card h3 a::after { content: ''; position: absolute; inset: 0; }
+.vai-more { margin-block-start: auto; padding-block-start: 8px; color: var(--v-blue); font-weight: 700; font-size: 14px; }
+.vai-badge { display: inline-block; background: var(--v-teal); color: #06203a; border-radius: 6px; padding: 2px 10px; font-size: 12.5px; font-weight: 700; }
+
+.vai-product { display: grid; gap: clamp(24px, 4vw, 52px); grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; }
+.vai-product h2 { font-size: 20px; margin-block: 28px 12px; }
+.vai-product h2:first-child { margin-block-start: 0; }
+.vai-product .vai-panel { margin-block-start: 24px; }
+.vai-poster img { inline-size: 100%; block-size: auto; border-radius: 14px; display: block; }
+.vai-quote { margin-block-start: 28px !important; font-size: 18px; font-weight: 800; color: var(--v-blue); line-height: 1.9; }
+.vai-back { margin-block-start: 26px !important; }
+
+/* محصول نخست، محور مرکز است: یک ردیف کامل. نُه‌تای بعدی سه‌تایی می‌آیند */
+@media (min-width: 861px) {
+    .vai-products-main { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .vai-products-main > .vai-card:first-child { grid-column: 1 / -1; flex-direction: row; }
+    .vai-products-main > .vai-card:first-child .vai-card-img { flex: 0 0 46%; aspect-ratio: 3 / 2; }
+    .vai-products-main > .vai-card:first-child .vai-card-body { padding: 30px; gap: 10px; justify-content: center; }
+    .vai-products-main > .vai-card:first-child h3 { font-size: 22px; }
+    .vai-products-main > .vai-card:first-child .vai-card-body p { font-size: 15.5px; }
+    .vai-products-main > .vai-card:first-child .vai-more { margin-block-start: 0; }
+}
+@media (min-width: 1000px) {
+    .vai-products-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .vai-tiles-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+    .vai-about, .vai-product { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .vai-card { transition: none; } }

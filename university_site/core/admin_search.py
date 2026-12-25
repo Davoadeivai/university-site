@@ -395,7 +395,7 @@ def public_live_search(request):
         {'title': 'مدیران گروه‌های آموزشی', 'url': reverse('academics:group_heads'), 'type': 'page', 'filter': 'academics', 'hint': 'مدیر هر گروه'},
         {'title': 'تقویم آموزشی', 'url': reverse('academics:calendar'), 'type': 'page', 'filter': 'academics', 'hint': 'مراحل نیمسال'},
         {'title': 'شوراها و کمیته‌ها', 'url': reverse('core:councils'), 'type': 'page', 'filter': 'pages', 'hint': 'ارکان مشورتی'},
-        {'title': 'معاونت‌ها', 'url': reverse('core:vices_list'), 'type': 'page', 'filter': 'pages', 'hint': 'پنج معاونت'},
+        {'title': 'معاونت‌ها', 'url': reverse('core:vices_list'), 'type': 'page', 'filter': 'pages', 'hint': 'شش معاونت'},
         {'title': 'ارکان و اعضای موسسه', 'url': reverse('directory:people'), 'type': 'page', 'filter': 'pages', 'hint': 'هیئت مؤسس، امنا، علمی'},
         {'title': 'دفترچه تلفن و مسئولان', 'url': reverse('directory:staff'), 'type': 'page', 'filter': 'pages', 'hint': 'شماره‌های داخلی'},
         {'title': 'سرفصل مصوب رشته‌ها', 'url': reverse('directory:curricula'), 'type': 'page', 'filter': 'docs', 'hint': 'برنامهٔ درسی'},

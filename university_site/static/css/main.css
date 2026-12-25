@@ -4961,6 +4961,7 @@ a.acal-card:focus-visible { box-shadow: var(--focus-ring), 0 0 26px -6px var(--t
 .vice-hue-3 { --hue: #6b4d0e; --hue-soft: rgba(107, 77, 14, .10); }
 .vice-hue-4 { --hue: #6d2a44; --hue-soft: rgba(109, 42, 68, .09); }
 .vice-hue-5 { --hue: #8a3a2a; --hue-soft: rgba(138, 58, 42, .09); }
+.vice-hue-6 { --hue: #5a2a5e; --hue-soft: rgba(90, 42, 94, .09); }
 
 .vice-group .vice-sub { border-inline-start-color: var(--hue, #c9a34e); }
 .vice-group .vice-sub .nav-dd-sub::before { background: var(--hue, #8a6412); }
@@ -4981,6 +4982,7 @@ a.acal-card:focus-visible { box-shadow: var(--focus-ring), 0 0 26px -6px var(--t
 [data-theme="dark"] .vice-hue-3 { --hue: #e5c77a; }
 [data-theme="dark"] .vice-hue-4 { --hue: #eaa9bb; }
 [data-theme="dark"] .vice-hue-5 { --hue: #f0a98c; }
+[data-theme="dark"] .vice-hue-6 { --hue: #dcb0e2; }
 [data-theme="dark"] .vice-group .vice-sub .nav-dd-sub:hover,
 [data-theme="dark"] .vice-group .vice-sub .nav-dd-sub:focus {
     background: rgba(255, 255, 255, .08) !important;

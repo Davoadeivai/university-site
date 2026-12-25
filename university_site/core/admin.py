@@ -767,7 +767,7 @@ class SecurityOfficeAdmin(admin.ModelAdmin):
 class ViceUnitInline(admin.TabularInline):
     model = ViceUnit
     extra = 0
-    fields = ['name', 'manager', 'phone', 'order', 'is_active']
+    fields = ['name', 'kind', 'manager', 'phone', 'order', 'is_active']
     show_change_link = True
 
 
@@ -780,8 +780,8 @@ class ViceAchievementInline(admin.TabularInline):
 
 @admin.register(VicePresidency)
 class VicePresidencyAdmin(CompletenessAdminMixin, admin.ModelAdmin):
-    # «عنوان» مستقیم از همین فهرست ویرایش می‌شود: پنج معاونت یعنی
-    # پنج بار بازکردن فرم، برای عوض‌کردن پنج کلمه.
+    # «عنوان» مستقیم از همین فهرست ویرایش می‌شود: شش معاونت یعنی
+    # شش بار بازکردن فرم، برای عوض‌کردن شش کلمه.
     list_display  = ['get_vice_type_display', 'title', 'full_name', 'academic_rank', 'phone', 'is_active', 'completeness']
     list_editable = ['title', 'is_active']
     list_filter   = ['vice_type', 'is_active']
@@ -860,11 +860,11 @@ class ViceUnitLinkAdmin(admin.ModelAdmin):
 
 @admin.register(ViceUnit)
 class ViceUnitAdmin(admin.ModelAdmin):
-    list_display  = ['name', 'vice', 'link', 'manager', 'phone', 'order',
-                     'is_active']
+    list_display  = ['name', 'vice', 'kind', 'link', 'manager', 'phone',
+                     'order', 'is_active']
     list_editable = ['link', 'order', 'is_active']
-    list_filter   = ['vice', 'is_active']
-    search_fields = ['name', 'manager', 'duties']
+    list_filter   = ['vice', 'kind', 'is_active']
+    search_fields = ['name', 'name_en', 'manager', 'duties']
     list_select_related = ('vice',)
 
 
@@ -873,7 +873,7 @@ class ViceAchievementAdmin(admin.ModelAdmin):
     list_display  = ['title', 'vice', 'status', 'year', 'is_active']
     list_editable = ['is_active']
     list_filter   = ['vice', 'is_active']
-    search_fields = ['title', 'description']
+    search_fields = ['title', 'title_en', 'description']
     list_select_related = ('vice',)
 
 

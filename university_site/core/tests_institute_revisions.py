@@ -153,7 +153,7 @@ class DoctorPrefixTests(TestCase):
             vice_type='education', full_name='علی رضایی')
         call_command('prefix_doctor_titles', stdout=StringIO())
         self.assertEqual(
-            VicePresidency.objects.first().full_name, 'دکتر علی رضایی')
+            VicePresidency.objects.get(vice_type='education').full_name, 'دکتر علی رضایی')
 
     def test_an_existing_title_is_left_alone(self):
         """«دکتر دکتر» بدتر از نبودنش است."""
@@ -161,14 +161,14 @@ class DoctorPrefixTests(TestCase):
             vice_type='research', full_name='دکتر مریم احمدی')
         call_command('prefix_doctor_titles', stdout=StringIO())
         self.assertEqual(
-            VicePresidency.objects.first().full_name, 'دکتر مریم احمدی')
+            VicePresidency.objects.get(vice_type='research').full_name, 'دکتر مریم احمدی')
 
     def test_other_honorifics_are_respected(self):
         VicePresidency.objects.create(
             vice_type='student', full_name='مهندس حسن کریمی')
         call_command('prefix_doctor_titles', stdout=StringIO())
         self.assertEqual(
-            VicePresidency.objects.first().full_name, 'مهندس حسن کریمی')
+            VicePresidency.objects.get(vice_type='student').full_name, 'مهندس حسن کریمی')
 
     def test_group_heads_are_covered(self):
         from academics.models import AcademicGroup, Department
@@ -183,7 +183,7 @@ class DoctorPrefixTests(TestCase):
         VicePresidency.objects.create(
             vice_type='education', full_name='علی رضایی')
         call_command('prefix_doctor_titles', '--dry-run', stdout=StringIO())
-        self.assertEqual(VicePresidency.objects.first().full_name, 'علی رضایی')
+        self.assertEqual(VicePresidency.objects.get(vice_type='education').full_name, 'علی رضایی')
 
     def test_running_twice_is_safe(self):
         VicePresidency.objects.create(
@@ -191,7 +191,7 @@ class DoctorPrefixTests(TestCase):
         call_command('prefix_doctor_titles', stdout=StringIO())
         call_command('prefix_doctor_titles', stdout=StringIO())
         self.assertEqual(
-            VicePresidency.objects.first().full_name, 'دکتر علی رضایی')
+            VicePresidency.objects.get(vice_type='education').full_name, 'دکتر علی رضایی')
 
 
 class GroupCardRevisionTests(TestCase):

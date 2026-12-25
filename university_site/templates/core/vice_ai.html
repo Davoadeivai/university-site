@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+{% load static assets %}
+
+{% comment %}
+معاونت هوش مصنوعی و نوآوری. همهٔ محتوا از پنل می‌آید: معرفی از خودِ
+معاونت، گروه‌ها و آزمایشگاه‌ها از «واحدها» (بر اساس نوع)، و محصولات از
+«دستاوردها». لنگرهای صفحه در core/vices.py (AI_SECTIONS) هم آمده‌اند.
+{% endcomment %}
+
+{% block meta_description %}{{ page_title }} موسسه آموزش عالی علامه امینی — گروه‌های تخصصی، محصولات فناورانه، آزمایشگاه‌ها و همکاری‌ها{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static_v 'css/vice-ai.css' %}">{% endblock %}
+
+{% block content %}
+<div class="vai">
+<header class="vai-hero">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'core:home' %}">صفحه اصلی</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'core:vices_list' %}">معاونت‌ها</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ page_title }}</li>
+            </ol>
+        </nav>
+        <h1>{{ page_title }}</h1>
+        <p class="vai-slogan">از مرزهای دانش تا آینده فناوری</p>
+        <p class="vai-en" dir="ltr" lang="en">Center for Artificial Intelligence &amp; Innovation</p>
+        <div class="vai-jump">
+            {% if projects %}<a class="vai-btn" href="#products">محصولات و دستاوردها</a>{% endif %}
+            {% if by_kind.group %}<a class="vai-btn vai-btn-ghost" href="#groups">گروه‌های تخصصی</a>{% endif %}
+        </div>
+    </div>
+</header>
+
+{% if vice %}
+<section class="vai-sec">
+    <div class="container vai-about">
+        <div>
+            <h2>درباره مرکز هوش مصنوعی و نوآوری</h2>
+            <div class="vai-prose">{{ vice.description|linebreaks }}</div>
+            {% if vice.duties %}<h3>شرح وظایف</h3><div class="vai-prose">{{ vice.duties|linebreaks }}</div>{% endif %}
+        </div>
+        <aside>
+            {% if vice.full_name %}
+            <div class="vai-panel vai-person">
+                {% if vice.photo %}<img src="{{ vice.photo.url }}" alt="{{ vice.full_name }}" width="96" height="96">{% endif %}
+                <strong>{{ vice.full_name }}</strong>
+                {% if vice.academic_rank %}<span>{{ vice.academic_rank }}</span>{% endif %}
+                {% if vice.phone %}<a href="tel:{{ vice.phone }}" dir="ltr">{{ vice.phone }}</a>{% endif %}
+                {% if vice.email %}<a href="mailto:{{ vice.email }}" dir="ltr">{{ vice.email }}</a>{% endif %}
+                {% if vice.office %}<span>اتاق {{ vice.office }}</span>{% endif %}
+            </div>
+            {% elif request.user.is_staff %}
+            <p class="vai-panel">نام معاون هنوز ثبت نشده است. <a href="{% url 'admin:core_vicepresidency_change' vice.pk %}">تکمیل در پنل</a></p>
+            {% endif %}
+            {% if vice.goals %}
+            <div class="vai-panel vai-vision"><h3>چشم‌انداز</h3>{{ vice.goals|linebreaks }}</div>
+            {% endif %}
+        </aside>
+        {% if vice.message %}<blockquote class="vai-panel">{{ vice.message|linebreaks }}</blockquote>{% endif %}
+    </div>
+</section>
+{% endif %}
+
+{% if by_kind.group %}
+<section class="vai-sec vai-tint" id="groups">
+    <div class="container">
+        <h2>گروه‌های تخصصی</h2>
+        <ul class="vai-groups">
+            {% for unit in by_kind.group %}
+            <li>
+                <i class="fas {{ unit.icon|default:'fa-microchip' }}" aria-hidden="true"></i>
+                <div>
+                    <h3>{{ unit.name }}</h3>
+                    {% if unit.name_en %}<p class="vai-en" dir="ltr" lang="en">{{ unit.name_en }}</p>{% endif %}
+                    {% if unit.manager %}<p>مدیر گروه: {{ unit.manager }}</p>{% endif %}
+                    <p>{{ unit.duties }}</p>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+{% endif %}
+
+{% if projects %}
+<section class="vai-sec" id="products">
+    <div class="container">
+        <h2>محصولات و دستاوردهای فناورانه</h2>
+        <div class="vai-products vai-products-main">
+            {% for item in projects %}{% include 'core/_vice_product_card.html' %}{% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if by_kind.lab %}
+<section class="vai-sec vai-tint" id="labs">
+    <div class="container">
+        <h2>آزمایشگاه‌ها و زیرساخت‌های برنامه‌ریزی‌شده</h2>
+        <ul class="vai-tiles">
+            {% for unit in by_kind.lab %}
+            <li><i class="fas {{ unit.icon|default:'fa-flask' }}" aria-hidden="true"></i>
+                <div><h3>{{ unit.name }}</h3>
+                {% if unit.name_en %}<p class="vai-en" dir="ltr" lang="en">{{ unit.name_en }}</p>{% endif %}
+                {% if unit.duties %}<p>{{ unit.duties }}</p>{% endif %}</div></li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+{% endif %}
+
+{% if by_kind.program %}
+<section class="vai-sec" id="programs">
+    <div class="container">
+        <h2>همکاری، آموزش و ارتباط با صنعت</h2>
+        <div class="vai-programs">
+            {% for unit in by_kind.program %}
+            <article class="vai-panel">
+                <h3>{{ unit.name }}</h3>
+                {% if unit.name_en %}<p class="vai-en" dir="ltr" lang="en">{{ unit.name_en }}</p>{% endif %}
+                <ul class="vai-list">{% for line in unit.duty_list %}<li>{{ line }}</li>{% endfor %}</ul>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if by_kind.core %}
+<section class="vai-sec vai-tint" id="cores">
+    <div class="container">
+        <h2>هسته‌های پشتیبان و راهبری</h2>
+        <p class="vai-prose">این هسته‌ها وظیفه پشتیبانی مشترک از گروه‌های تخصصی و تسهیل اجرای برنامه‌های مرکز را بر عهده دارند.</p>
+        <ul class="vai-tiles vai-tiles-4">
+            {% for unit in by_kind.core %}
+            <li><i class="fas {{ unit.icon|default:'fa-gear' }}" aria-hidden="true"></i>
+                <div><h3>{{ unit.name }}</h3>
+                {% if unit.name_en %}<p class="vai-en" dir="ltr" lang="en">{{ unit.name_en }}</p>{% endif %}</div></li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+{% endif %}
+
+{% if by_kind.unit %}
+<section class="vai-sec">
+    <div class="container">
+        <h2>واحدهای زیرمجموعه</h2>
+        <ul class="vai-tiles">{% for unit in by_kind.unit %}<li><div><h3>{{ unit.name }}</h3>{% if unit.manager %}<p>{{ unit.manager }}</p>{% endif %}</div></li>{% endfor %}</ul>
+    </div>
+</section>
+{% endif %}
+</div>
+{% endblock %}

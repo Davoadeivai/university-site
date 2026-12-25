@@ -139,7 +139,9 @@ class Command(BaseCommand):
         from core.vices import VICE_ORDER
         expected = ['education', 'research', 'admin_finance',
                     'student', 'construction']
-        order = [key for key, _label, _icon in VICE_ORDER] == expected
+        # معاونتِ هوش مصنوعی پس از سند اضافه شده و به ته فهرست رفته؛
+        # بند ۱۳ فقط ترتیب همان پنج‌تای نخست را می‌خواهد.
+        order = [key for key, _label, _icon in VICE_ORDER][:5] == expected
         looped = 'nav_vices' in base
         rows.append((13, 'منوی معاونت‌ها با ترتیب سند',
                      DONE if (order and looped) else MISSING,

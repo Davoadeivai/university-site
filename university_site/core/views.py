@@ -732,7 +732,7 @@ def presidency(request):
     office = PresidencyOffice.objects.first()
     context = {
         'office': office,
-        'deputies': VicePresidency.objects.filter(is_active=True),
+        'deputies': VicePresidency.objects.filter(is_active=True).exclude(full_name=''),
         'page_title': 'ریاست موسسه',
     }
     return render(request, 'core/presidency.html', context)
@@ -850,7 +850,29 @@ def vice_detail(request, vice_type):
         'units': units,
         'projects': projects,
     }
+    if vice_type == 'ai_innovation':
+        by_kind = {}
+        for unit in units:
+            by_kind.setdefault(unit.kind, []).append(unit)
+        context['by_kind'] = by_kind
+        return render(request, 'core/vice_ai.html', context)
     return render(request, 'core/vice_detail.html', context)
+
+
+def vice_product(request, vice_type, slug):
+    """صفحهٔ جزئیات یک محصول / دستاورد معاونت."""
+    from django.shortcuts import get_object_or_404
+
+    products = ViceAchievement.objects.filter(
+        vice__vice_type=vice_type, vice__is_active=True, is_active=True,
+    ).exclude(slug='').select_related('vice')
+    product = get_object_or_404(products, slug=slug)
+    return render(request, 'core/vice_product.html', {
+        'product': product,
+        'vice': product.vice,
+        'others': products.exclude(pk=product.pk)[:4],
+        'page_title': product.title,
+    })
 
 
 def captcha_image(request):

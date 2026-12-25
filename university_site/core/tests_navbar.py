@@ -18,11 +18,12 @@ class VicesStructureTests(TestCase):
     def test_the_document_order_is_kept(self):
         keys = [row['key'] for row in build({})]
         self.assertEqual(keys, ['education', 'research', 'admin_finance',
-                                'student', 'construction'])
+                                'student', 'construction',
+                                'ai_innovation'])
 
     def test_numbering_starts_at_one(self):
         rows = build({})
-        self.assertEqual([r['number'] for r in rows], [1, 2, 3, 4, 5])
+        self.assertEqual([r['number'] for r in rows], [1, 2, 3, 4, 5, 6])
 
     def test_a_missing_record_still_appears(self):
         """معاونتی که ردیف ندارد نباید از منو حذف شود.

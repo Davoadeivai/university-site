@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static assets %}
+{% block meta_description %}{{ product.title }}{% if product.title_en %} ({{ product.title_en }}){% endif %} — {{ product.description }}{% endblock %}
+{% block og_description %}{{ product.description }}{% endblock %}
+{% block og_image %}{% if product.image_url %}{{ request.scheme }}://{{ request.get_host }}{{ product.image_url }}{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static_v 'css/vice-ai.css' %}">{% endblock %}
+
+{% block content %}
+<div class="vai">
+<header class="vai-hero vai-hero-sm">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'core:home' %}">صفحه اصلی</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'core:vice_detail' vice.vice_type %}">{{ vice.display_name }}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ product.title }}</li>
+            </ol>
+        </nav>
+        <h1>{{ product.title }}</h1>
+        {% if product.title_en %}<p class="vai-en" dir="ltr" lang="en">{{ product.title_en }}</p>{% endif %}
+        {% if product.status %}<span class="vai-badge">{{ product.status }}</span>{% endif %}
+    </div>
+</header>
+
+<section class="vai-sec">
+    <div class="container vai-product">
+        {% if product.image_url %}
+        <a class="vai-poster" href="{{ product.image_url }}"><img src="{{ product.image_url }}" alt="پوستر {{ product.title }}"></a>
+        {% endif %}
+        <div>
+            <h2>معرفی محصول</h2>
+            <div class="vai-prose">{{ product.body|default:product.description|linebreaks }}</div>
+            {% if product.feature_list %}
+            <h2>قابلیت‌ها</h2>
+            <ul class="vai-list">{% for line in product.feature_list %}<li>{{ line }}</li>{% endfor %}</ul>
+            {% endif %}
+            {% if product.application_list %}
+            <h2>کاربردها و مخاطبان</h2>
+            <ul class="vai-list">{% for line in product.application_list %}<li>{{ line }}</li>{% endfor %}</ul>
+            {% endif %}
+            {% if product.goal %}<h2>هدف محصول</h2><div class="vai-prose">{{ product.goal|linebreaks }}</div>{% endif %}
+            {% if product.note %}<div class="vai-panel"><h3>ملاحظات</h3>{{ product.note|linebreaks }}</div>{% endif %}
+            {% if product.slogan %}<p class="vai-quote">{{ product.slogan }}</p>{% endif %}
+        </div>
+    </div>
+</section>
+
+{% if others %}
+<section class="vai-sec vai-tint">
+    <div class="container">
+        <h2>محصولات دیگر</h2>
+        <div class="vai-products vai-products-4">{% for item in others %}{% include 'core/_vice_product_card.html' %}{% endfor %}</div>
+        <p class="vai-back"><a class="vai-btn" href="{% url 'core:vice_detail' vice.vice_type %}#products">همهٔ محصولات</a></p>
+    </div>
+</section>
+{% endif %}
+</div>
+{% endblock %}

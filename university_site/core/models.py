@@ -1165,6 +1165,7 @@ class VicePresidency(models.Model):
         ('construction',  _('معاونت فنی و عمرانی')),
         ('research',      _('معاونت پژوهشی و فناوری')),
         ('development',   _('معاونت توسعه و منابع انسانی')),
+        ('ai_innovation', _('معاونت هوش مصنوعی و نوآوری')),
     ]
     vice_type      = models.CharField(_('نوع معاونت'), max_length=20, choices=VICE_TYPE_CHOICES, unique=True)
     # عنوان معاونت تا امروز فقط از فهرست ثابتِ بالا می‌آمد و موسسه
@@ -1234,11 +1235,31 @@ class ViceUnitLink(models.Model):
         return '%s → %s' % (self.title, self.url)
 
 
+def _lines(text) -> list:
+    """هر خطِ پر، یک مورد."""
+    return [line.strip() for line in (text or '').splitlines() if line.strip()]
+
+
 class ViceUnit(models.Model):
     """واحدها / ادارات زیرمجموعه هر معاونت"""
+    # معاونت هوش مصنوعی و نوآوری چند جنس زیرمجموعه دارد که در صفحه‌اش
+    # زیر تیترهای جدا می‌آیند. بقیهٔ معاونت‌ها همان «واحد» پیش‌فرض‌اند.
+    KIND_CHOICES = [
+        ('unit',    _('واحد / اداره')),
+        ('group',   _('گروه تخصصی')),
+        ('lab',     _('آزمایشگاه / زیرساخت')),
+        ('core',    _('هستهٔ پشتیبان')),
+        ('program', _('برنامه و همکاری')),
+    ]
+    kind     = models.CharField(_('نوع'), max_length=10,
+                                choices=KIND_CHOICES, default='unit')
     vice     = models.ForeignKey(VicePresidency, on_delete=models.CASCADE,
                                   related_name='units', verbose_name=_('معاونت'))
     name     = models.CharField(_('نام واحد'), max_length=200)
+    name_en  = models.CharField(_('نام انگلیسی'), max_length=200, blank=True)
+    icon     = models.CharField(
+        _('آیکون'), max_length=60, blank=True,
+        help_text=_('نام آیکون Font Awesome، مثلاً fa-robot'))
     link     = models.CharField(
         _('نشانی صفحه'), max_length=300, blank=True,
         help_text=_('اگر این واحد در سایت صفحه‌ای دارد، نشانی‌اش را '
@@ -1259,6 +1280,10 @@ class ViceUnit(models.Model):
     def __str__(self):
         return f"{self.vice.display_name} ← {self.name}"
 
+    @property
+    def duty_list(self) -> list:
+        return _lines(self.duties)
+
 
 class ViceAchievement(models.Model):
     """پروژه‌ها / طرح‌های هر معاونت"""
@@ -1270,8 +1295,25 @@ class ViceAchievement(models.Model):
                                     help_text=_('مثلاً: در حال اجرا، تکمیل‌شده'))
     year        = models.CharField(_('سال'), max_length=10, blank=True)
     image       = models.ImageField(_('تصویر'), upload_to='vices/projects/', blank=True, null=True)
+    # تصویرهای اولیه با خودِ کد می‌آیند (static)، چون دیپلوی به media دست
+    # نمی‌زند. عکسی که در پنل آپلود شود بر این مقدم است.
+    default_image = models.CharField(max_length=200, blank=True, editable=False)
     is_active   = models.BooleanField(_('فعال'), default=True)
     order       = models.PositiveIntegerField(_('ترتیب'), default=0)
+    # ── صفحهٔ جزئیات (اختیاری) ──
+    title_en    = models.CharField(_('عنوان انگلیسی'), max_length=200, blank=True)
+    slug        = models.SlugField(
+        _('نشانی صفحه'), max_length=80, blank=True,
+        help_text=_('با حروف انگلیسی، مثلاً ecomind. خالی یعنی این مورد '
+                    'صفحهٔ جزئیات ندارد.'))
+    body        = models.TextField(_('معرفی کامل'), blank=True)
+    features    = models.TextField(_('قابلیت‌ها'), blank=True,
+                                   help_text=_('هر خط یک مورد'))
+    applications = models.TextField(_('کاربردها و مخاطبان'), blank=True,
+                                    help_text=_('هر خط یک مورد'))
+    goal        = models.TextField(_('هدف'), blank=True)
+    note        = models.TextField(_('ملاحظات'), blank=True)
+    slogan      = models.CharField(_('شعار'), max_length=300, blank=True)
 
     class Meta:
         verbose_name = _('دستاورد معاونت')
@@ -1280,6 +1322,30 @@ class ViceAchievement(models.Model):
 
     def __str__(self):
         return self.title
+
+    @property
+    def image_url(self) -> str:
+        if self.image:
+            return self.image.url
+        if self.default_image:
+            from django.templatetags.static import static
+            return static(self.default_image)
+        return ''
+
+    def get_absolute_url(self) -> str:
+        if not self.slug:
+            return ''
+        from django.urls import reverse
+        return reverse('core:vice_product',
+                       args=[self.vice.vice_type, self.slug])
+
+    @property
+    def feature_list(self) -> list:
+        return _lines(self.features)
+
+    @property
+    def application_list(self) -> list:
+        return _lines(self.applications)
 
 
 # ─── چارت سازمانی ───────────────────────────────────────────────

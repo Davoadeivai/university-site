@@ -1,0 +1,10 @@
+<article class="vai-card">
+    {% if item.image_url %}<div class="vai-card-img"><img loading="lazy" decoding="async" src="{{ item.image_url }}" alt="پوستر {{ item.title }}"></div>{% endif %}
+    <div class="vai-card-body">
+        {% if item.status %}<span class="vai-badge">{{ item.status }}</span>{% endif %}
+        <h3>{% if item.slug %}<a href="{{ item.get_absolute_url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</h3>
+        {% if item.title_en %}<p class="vai-en" dir="ltr" lang="en">{{ item.title_en }}</p>{% endif %}
+        <p>{{ item.description }}</p>
+        {% if item.slug %}<span class="vai-more" aria-hidden="true">مشاهده جزئیات <i class="fas fa-arrow-left"></i></span>{% endif %}
+    </div>
+</article>
