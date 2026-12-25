@@ -7,6 +7,8 @@ from io import StringIO
 
 from django.core.management import call_command
 from django.test import TestCase
+
+from core.vices import _vice_url
 from django.urls import reverse
 
 from core.models import SiteSettings, VicePresidency
@@ -78,10 +80,10 @@ def _vice_block(nav, key, next_key=None):
     نمی‌شود.
     """
     from django.urls import reverse
-    start = nav.index(reverse('core:vice_detail', args=[key]))
+    start = nav.index(_vice_url(key))
     if next_key is None:
         return nav[start:]
-    return nav[start:nav.index(reverse('core:vice_detail', args=[next_key]))]
+    return nav[start:nav.index(_vice_url(next_key))]
 
 
 class NavigationRevisionTests(TestCase):
@@ -116,7 +118,7 @@ class NavigationRevisionTests(TestCase):
                 'student', 'construction']
         positions = []
         for key in keys:
-            target = url_of('core:vice_detail', args=[key])
+            target = _vice_url(key)
             self.assertIn(target, nav, 'در منو نیست: %s' % key)
             positions.append(nav.index(target))
         self.assertEqual(positions, sorted(positions),

@@ -830,7 +830,7 @@ def vices_list(request):
 
 
 def ai_center(request):
-    """مرکز هوش مصنوعی و نوآوری — زیر حوزهٔ ریاست."""
+    """مرکز هوش مصنوعی و نوآوری — در فهرست معاونت‌ها."""
     return _vice_page(request, 'ai_innovation')
 
 

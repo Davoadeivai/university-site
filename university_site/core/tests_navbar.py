@@ -6,6 +6,8 @@
 """
 from django.core.cache import cache
 from django.test import TestCase
+
+from core.vices import _vice_url
 from django.urls import reverse
 
 from core.models import VicePresidency
@@ -18,11 +20,12 @@ class VicesStructureTests(TestCase):
     def test_the_document_order_is_kept(self):
         keys = [row['key'] for row in build({})]
         self.assertEqual(keys, ['education', 'research', 'admin_finance',
-                                'student', 'construction'])
+                                'student', 'construction',
+                                'ai_innovation'])
 
     def test_numbering_starts_at_one(self):
         rows = build({})
-        self.assertEqual([r['number'] for r in rows], [1, 2, 3, 4, 5])
+        self.assertEqual([r['number'] for r in rows], [1, 2, 3, 4, 5, 6])
 
     def test_a_missing_record_still_appears(self):
         """معاونتی که ردیف ندارد نباید از منو حذف شود.
@@ -125,7 +128,7 @@ class DeputiesMenuTests(TestCase):
     def test_each_deputy_is_listed_once_and_numbered(self):
         nav = self._nav()
         for number, (key, _label, _icon) in enumerate(VICE_ORDER, start=1):
-            url = reverse('core:vice_detail', args=[key])
+            url = _vice_url(key)
             self.assertEqual(nav.count('href="%s"' % url), 1,
                              '%s یک بار در منو نیست' % key)
         for number in range(1, 6):
@@ -222,6 +225,6 @@ class VicesPageTests(TestCase):
         page = self._html()
         home = self.client.get(reverse('core:home')).content.decode()
         for key, _label, _icon in VICE_ORDER:
-            url = reverse('core:vice_detail', args=[key])
+            url = _vice_url(key)
             self.assertIn(url, page)
             self.assertIn(url, home)

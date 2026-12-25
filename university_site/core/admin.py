@@ -780,7 +780,7 @@ class ViceAchievementInline(admin.TabularInline):
 
 
 class WithoutAiCenterMixin:
-    """مرکز هوش مصنوعی بخش خودش را زیر حوزهٔ ریاست دارد."""
+    """مرکز هوش مصنوعی فرم‌های خودش را دارد."""
     ai_lookup = 'vice__vice_type'
 
     def get_queryset(self, request):
@@ -901,7 +901,7 @@ class ViceAchievementAdmin(WithoutAiCenterMixin, admin.ModelAdmin):
     list_select_related = ('vice',)
 
 
-# ─── مرکز هوش مصنوعی و نوآوری (زیر حوزهٔ ریاست) ────────────────
+# ─── مرکز هوش مصنوعی و نوآوری ────────────────
 
 @admin.register(AiCenter)
 class AiCenterAdmin(admin.ModelAdmin):

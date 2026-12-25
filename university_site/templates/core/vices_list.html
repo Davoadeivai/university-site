@@ -98,7 +98,7 @@
 
                     <div class="vice-actions">
                         <a href="{{ row.url }}" class="vice-more">
-                            صفحهٔ این معاونت
+                            {% if row.key == 'ai_innovation' %}صفحهٔ این مرکز{% else %}صفحهٔ این معاونت{% endif %}
                             <i class="fas fa-arrow-left" aria-hidden="true"></i>
                         </a>
                         {% if row.vice and row.vice.email %}

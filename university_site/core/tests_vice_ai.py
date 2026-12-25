@@ -38,14 +38,15 @@ class AiViceTests(TestCase):
                 self.assertContains(page, product.title)
                 self.assertContains(page, product.image_url)
 
-    def test_it_sits_under_presidency_not_the_vices(self):
-        self.assertNotIn('ai_innovation', [row['key'] for row in build()])
+    def test_it_sits_among_the_vices_not_the_presidency(self):
+        row = build()[-1]
+        self.assertEqual((row['label'], row['url']),
+                         ('مرکز هوش مصنوعی و نوآوری', self.url))
         html = self.client.get(reverse('core:home')).content.decode()
         start = html.index('href="%s"' % reverse('core:presidency_office'))
         vices = html.index('nav-dd-vices')
-        self.assertIn(self.url, html[start:vices])
-        listing = self.client.get(reverse('core:vices_list')).content.decode()
-        self.assertEqual(listing.count(self.url), 1)      # فقط منوی بالا
+        self.assertNotIn(self.url, html[start:vices])
+        self.assertIn(self.url, html[vices:])
 
     def test_old_vice_links_redirect(self):
         self.assertRedirects(
@@ -75,7 +76,7 @@ class AiViceTests(TestCase):
 
 
 class AiCenterAdminTests(TestCase):
-    """در پنل هم زیر حوزهٔ ریاست است، نه میان معاونت‌ها."""
+    """در پنل فرم‌های خودش را دارد."""
 
     def setUp(self):
         from django.contrib.auth.models import User
@@ -115,15 +116,13 @@ class AiCenterAdminTests(TestCase):
         self.assertContains(self.client.get(reverse('core:ai_center')),
                             'محصول تازه')
 
-    def test_dashboard_files_it_under_presidency(self):
+    def test_dashboard_files_it_under_the_vices(self):
         from core.templatetags.admin_dashboard import _section_for
         for key in ('aicenter', 'aicenterunit', 'aicenterproduct'):
-            self.assertEqual(_section_for(key), 'حوزه ریاست')
+            self.assertEqual(_section_for(key), 'معاونت‌ها')
 
-    def test_only_the_office_page_carries_the_card(self):
-        """در صفحهٔ ریاست به خواست موسسه فقط در منو می‌آید."""
+    def test_presidency_pages_mention_it_only_in_the_menu(self):
         link = 'href="%s"' % reverse('core:ai_center')
-        for name, times in (('core:presidency', 1),
-                            ('core:presidency_office', 2)):
+        for name in ('core:presidency', 'core:presidency_office'):
             html = self.client.get(reverse(name)).content.decode()
-            self.assertEqual(html.count(link), times)
+            self.assertEqual(html.count(link), 1)

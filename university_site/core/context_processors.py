@@ -154,8 +154,8 @@ NAV_TABS = {
     'core:presidency_office_unit': 'presidency',
     'core:public_relations': 'presidency',
     'core:security_office': 'presidency',
-    'core:ai_center': 'presidency',
-    'core:ai_product': 'presidency',
+    'core:ai_center': 'vices',
+    'core:ai_product': 'vices',
     'core:international_office': 'presidency',
 
     'core:vices_list': 'vices',

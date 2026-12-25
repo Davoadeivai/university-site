@@ -395,14 +395,13 @@ def public_live_search(request):
         {'title': 'مدیران گروه‌های آموزشی', 'url': reverse('academics:group_heads'), 'type': 'page', 'filter': 'academics', 'hint': 'مدیر هر گروه'},
         {'title': 'تقویم آموزشی', 'url': reverse('academics:calendar'), 'type': 'page', 'filter': 'academics', 'hint': 'مراحل نیمسال'},
         {'title': 'شوراها و کمیته‌ها', 'url': reverse('core:councils'), 'type': 'page', 'filter': 'pages', 'hint': 'ارکان مشورتی'},
-        {'title': 'معاونت‌ها', 'url': reverse('core:vices_list'), 'type': 'page', 'filter': 'pages', 'hint': 'پنج معاونت'},
+        {'title': 'معاونت‌ها', 'url': reverse('core:vices_list'), 'type': 'page', 'filter': 'pages', 'hint': 'پنج معاونت و مرکز هوش مصنوعی'},
         {'title': 'ارکان و اعضای موسسه', 'url': reverse('directory:people'), 'type': 'page', 'filter': 'pages', 'hint': 'هیئت مؤسس، امنا، علمی'},
         {'title': 'دفترچه تلفن و مسئولان', 'url': reverse('directory:staff'), 'type': 'page', 'filter': 'pages', 'hint': 'شماره‌های داخلی'},
         {'title': 'سرفصل مصوب رشته‌ها', 'url': reverse('directory:curricula'), 'type': 'page', 'filter': 'docs', 'hint': 'برنامهٔ درسی'},
         {'title': 'منابع پژوهشی', 'url': reverse('directory:resources'), 'type': 'page', 'filter': 'research', 'hint': 'پایگاه‌های علمی'},
         {'title': 'مسیر پذیرش و انتخاب رشته', 'url': reverse('core:student_path'), 'type': 'page', 'filter': 'pages', 'hint': 'ویزارد دانشجو'},
         {'title': 'پیگیری درخواست پذیرش', 'url': reverse('admissions:track'), 'type': 'page', 'filter': 'pages', 'hint': 'کد رهگیری'},
-        {'title': 'مرکز هوش مصنوعی و نوآوری', 'url': reverse('core:ai_center'), 'type': 'page', 'filter': 'pages', 'hint': 'گروه‌ها و محصولات'},
         {'title': 'روابط عمومی', 'url': reverse('core:public_relations'), 'type': 'page', 'filter': 'pages', 'hint': 'اطلاع‌رسانی'},
         {'title': 'حراست', 'url': reverse('core:security_office'), 'type': 'page', 'filter': 'pages', 'hint': 'واحد حراست'},
         {'title': 'نشریات علمی', 'url': reverse('research:journals'), 'type': 'page', 'filter': 'research', 'hint': 'مجله‌ها'},
@@ -411,12 +410,12 @@ def public_live_search(request):
     # نوشتنشان دستی یعنی روزی که یکی اضافه شود، جستجو از آن بی‌خبر
     # می‌ماند. هر دو از همان منبعی خوانده می‌شوند که منو می‌خواند.
     try:
-        from core.vices import VICE_ORDER
+        from core.vices import VICE_ORDER, _vice_url
 
         for vice_type, label, _icon in VICE_ORDER:
             static_pages.append({
                 'title': label,
-                'url': reverse('core:vice_detail', args=[vice_type]),
+                'url': _vice_url(vice_type),
                 'type': 'page', 'filter': 'pages',
                 'hint': 'معاونت و زیرمجموعه‌هایش',
             })

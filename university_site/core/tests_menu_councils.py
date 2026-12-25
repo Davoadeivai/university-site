@@ -4,6 +4,8 @@ from pathlib import Path
 from django.conf import settings
 from django.core.cache import cache
 from django.test import TestCase
+
+from core.vices import _vice_url
 from django.urls import reverse
 
 from core.models import Council
@@ -260,7 +262,7 @@ class NestedDeputyMenuTests(TestCase):
 
         nav = self._nav()
         for key, _label, _icon in VICE_ORDER:
-            self.assertIn(reverse('core:vice_detail', args=[key]), nav)
+            self.assertIn(_vice_url(key), nav)
 
     def test_the_script_does_not_close_the_parent_menu(self):
         js = (Path(settings.BASE_DIR) / 'static' / 'js' / 'main.js').read_text(
@@ -386,12 +388,12 @@ class NestedDeputyMenuTests(TestCase):
         self.assertIn('.vice-sub .nav-dd-sub:hover', css)
 
     def test_each_deputy_gets_its_own_hue(self):
-        """پنج زیرمنو با یک رنگ، از هم قابل تشخیص نبودند."""
+        """شش زیرمنو با یک رنگ، از هم قابل تشخیص نبودند."""
         import re
 
         nav = self._nav()
         hues = set(re.findall(r'vice-hue-[0-9]', nav))
-        self.assertEqual(len(hues), 5)
+        self.assertEqual(len(hues), 6)
 
     def test_every_hue_stays_legible_on_the_panel(self):
         """رنگِ متمایز نباید به بهای خوانایی تمام شود."""

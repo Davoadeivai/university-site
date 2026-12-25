@@ -1,6 +1,8 @@
 """منوی معاونت‌ها باید مو به مو با چارت سازمانی بخواند."""
 from django.core.cache import cache
 from django.test import TestCase
+
+from core.vices import _vice_url
 from django.urls import reverse
 
 from core.vices import STATIC_UNITS, build
@@ -149,7 +151,7 @@ class ChartInTheMenuTests(TestCase):
 
         nav = self._nav()
         for key, _label, _icon in VICE_ORDER:
-            self.assertIn(reverse('core:vice_detail', args=[key]), nav)
+            self.assertIn(_vice_url(key), nav)
 
 
 class ChartConflictTests(TestCase):

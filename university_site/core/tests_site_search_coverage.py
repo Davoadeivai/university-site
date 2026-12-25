@@ -2,6 +2,8 @@
 import json
 
 from django.test import TestCase
+
+from core.vices import _vice_url
 from django.urls import reverse
 
 from academics.models import AcademicGroup, Department, Major
@@ -39,7 +41,7 @@ class SearchFindsEveryPageTests(TestCase):
         from core.vices import VICE_ORDER
 
         for vice_type, label, _icon in VICE_ORDER:
-            url = reverse('core:vice_detail', args=[vice_type])
+            url = _vice_url(vice_type)
             self.assertIn(url, _urls(_search(self.client, label)), label)
 
     def test_each_body_of_the_institute_has_its_own_hit(self):

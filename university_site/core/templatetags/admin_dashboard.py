@@ -100,11 +100,11 @@ SECTION_MAP = {
     ),
     'حوزه ریاست': (
         'presidencyoffice', 'presidencyofficeunit', 'officeunit',
-        'aicenter', 'aicenterunit', 'aicenterproduct',
         'publicrelations', 'pressrelease', 'securityoffice',
     ),
     'معاونت‌ها': (
         'deputyvice', 'vicepresidency', 'viceunit', 'viceachievement',
+        'aicenter', 'aicenterunit', 'aicenterproduct',
         'internationaloffice', 'internationalactivity',
         'graduatestudiesinfo',
     ),

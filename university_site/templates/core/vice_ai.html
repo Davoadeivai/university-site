@@ -2,8 +2,8 @@
 {% load static assets %}
 
 {% comment %}
-مرکز هوش مصنوعی و نوآوری، زیر حوزهٔ ریاست. همهٔ محتوا از پنل می‌آید
-(حوزه ریاست ← مرکز هوش مصنوعی و نوآوری): گروه‌ها و آزمایشگاه‌ها از «واحدها» بر
+مرکز هوش مصنوعی و نوآوری، در فهرست معاونت‌ها. همهٔ محتوا از پنل می‌آید
+(معاونت‌ها ← مرکز هوش مصنوعی و نوآوری): گروه‌ها و آزمایشگاه‌ها از «واحدها» بر
 اساس نوع، و محصولات از «دستاوردها».
 {% endcomment %}
 
@@ -17,7 +17,7 @@
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="{% url 'core:home' %}">صفحه اصلی</a></li>
-                <li class="breadcrumb-item"><a href="{% url 'core:presidency' %}">حوزه ریاست</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'core:vices_list' %}">معاونت‌ها</a></li>
                 <li class="breadcrumb-item active" aria-current="page">{{ page_title }}</li>
             </ol>
         </nav>
